@@ -161,155 +161,157 @@ body.dark-mode .welcome h2,body.dark-mode .welcome-copy>p,body.dark-mode .welcom
 body.dark-mode .lesson-card:nth-child(n),body.dark-mode .safety-card:nth-child(n){background:#202b25}
 
 /* Comfortable typography and touch targets across the app. */
-body{font-size:16px}
-.nav-label,.section-kicker{font-size:11px}
-.nav-link{min-height:50px}
-.nav-link span:nth-child(2){font-size:14px}
-.nav-count,.eyebrow,.profile-copy small,.sidebar-footer{font-size:11px}
-.sidebar-bottom{font-size:13px}
-.sidebar-bottom b{font-size:14px}
-.sidebar-bottom p{font-size:12px}
-.topbar h1{font-size:24px}
-.profile-copy b{font-size:13px}
-.avatar{width:40px;height:40px;font-size:14px}
-.welcome-kicker{font-size:10px}
-.welcome-copy>p{font-size:14px}
-.hero-proof{font-size:12px}
-.float-card{font-size:11px}
-.primary-btn,.secondary-btn{min-height:46px;padding:11px 16px;font-size:13px}
-.stat-card{min-height:100px;padding:18px 20px}
-.stat-card small{font-size:12px}
-.stat-card strong{font-size:22px}
-.stat-card strong em{font-size:13px}
-.section-heading{margin-top:35px}
-.section-heading h2{font-size:21px}
-.section-heading p{font-size:13px}
-.text-btn{font-size:12px}
-.lesson-card{min-height:190px;padding:19px}
-.lesson-icon{width:46px;height:46px}
-.lesson-card h3{font-size:15px}
-.lesson-card p{font-size:12px;line-height:1.7}
-.lesson-meta,.lesson-category{font-size:10px}
-.tag{font-size:10px}
-.progress-panel>small{font-size:11px}
-.tip-panel h3,.progress-head h3{font-size:15px}
-.tip-panel p{font-size:12px}
-.intro h2{font-size:28px}
-.intro p{font-size:13px;line-height:1.7}
-.lesson-detail p,.lesson-detail li{font-size:15px;line-height:1.8}
-.reader-meta{font-size:11px}
-.reader-hero p{font-size:14px}
-.reader-introduction p,.reader-chapter>p,.reader-action>p{font-size:15px}
-.reader-example p,.reader-summary li,.reader-sources>p{font-size:14px}
-.reader-toc>b{font-size:10px}
-.reader-toc a{font-size:12px}
-.reader-chapter h3,.reader-action h3,.reader-summary h3{font-size:21px}
-.presentation-head h3{font-size:18px}
-.presentation-fullscreen{font-size:12px}
-.presentation-stage,.presentation-stage>div{min-height:410px}
-.presentation-title-slide>span,.presentation-lecture-slide>span,.presentation-action-slide>span,.presentation-summary-slide>span{font-size:10px}
-.presentation-title-slide h3{font-size:clamp(32px,4.5vw,52px)}
-.presentation-title-slide p{font-size:16px}
-.presentation-lecture-slide h3,.presentation-action-slide h3,.presentation-summary-slide h3{font-size:clamp(24px,3vw,36px)}
-.presentation-lecture-slide>p{font-size:15px}
-.presentation-lecture-slide aside strong{font-size:9px}
-.presentation-lecture-slide aside p{font-size:13px}
-.presentation-action-slide p{font-size:17px}
-.presentation-summary-slide li{font-size:13px}
-.presentation-controls>button{width:38px;height:38px}
-.presentation-counter{font-size:11px}
-.reader-sources h3{font-size:18px}
-.reader-sources>p,.reader-sources>small{font-size:12px}
-.reader-sources a,.translated-source-link{font-size:12px!important}
-.expanded-learning>summary{font-size:14px}
-.expanded-learning-intro{font-size:13px}
-.expanded-page{padding:18px}
-.expanded-page-number{font-size:10px}
-.expanded-page h4{font-size:18px}
-.expanded-page p,.expanded-page li{font-size:13px}
-.lesson-download-status{font-size:12px}
-.lesson-search input,.lesson-filter,.saved-lessons-toggle{min-height:44px;font-size:13px}
-.quiz-start h2{font-size:23px}
-.quiz-start p{font-size:13px}
-.question-top{font-size:12px}
-.quiz-panel h3{font-size:19px}
-.answer-btn,.explanation{font-size:13px}
-.chat-header b{font-size:15px}
-.chat-header small,.assistant-note li{font-size:12px}
-.message{font-size:13px}
-.suggestions button{font-size:11px}
-.assistant-note h3{font-size:18px}
-.note-info p,.note-info b{font-size:11px}
-.safety-card h3{font-size:15px}
-.safety-card p,.safety-card>a{font-size:12px}
-.lab-case-head h3{font-size:21px}
-.lab-risk{font-size:9px}
-.fake-message{font-size:13px}
-.fake-message p,.fake-link{font-size:12px}
-.lab-question{font-size:16px}
-.lab-choice,.lab-feedback{font-size:13px}
-.lab-objective,.lab-checklist{font-size:12px}
-.auth-story-copy>p{font-size:15px}
-.auth-benefits{font-size:13px}
-.auth-heading h2{font-size:29px}
-.auth-heading>p{font-size:13px}
-.auth-tab{font-size:13px}
-.auth-form label{font-size:12px}
-.auth-form input{min-height:46px;font-size:13px}
-.auth-error,.auth-privacy,.auth-demo-note{font-size:11px}
-.activity-dialog h2{font-size:23px}
-.activity-summary,.activity-empty{font-size:13px}
-.activity-entry b{font-size:13px}
-.activity-entry small{font-size:11px}
-footer{font-size:11px}
+body{font-size:17px}
+.nav-label,.section-kicker{font-size:12px}
+.nav-link{min-height:54px}
+.nav-link span:nth-child(2){font-size:15px}
+.nav-count,.eyebrow,.profile-copy small,.sidebar-footer{font-size:12px}
+.sidebar-bottom{font-size:14px}
+.sidebar-bottom b{font-size:15px}
+.sidebar-bottom p{font-size:13px}
+.topbar h1{font-size:25px}
+.profile-copy b{font-size:14px}
+.avatar{width:42px;height:42px;font-size:15px}
+.welcome-kicker{font-size:11px}
+.welcome-copy>p{font-size:15px}
+.hero-proof{font-size:13px}
+.float-card{font-size:12px}
+.primary-btn,.secondary-btn{min-height:50px;padding:12px 18px;font-size:14px}
+.stat-card{min-height:108px;padding:20px 22px}
+.stat-card small{font-size:13px}
+.stat-card strong{font-size:23px}
+.stat-card strong em{font-size:14px}
+.section-heading{margin-top:37px}
+.section-heading h2{font-size:22px}
+.section-heading p{font-size:14px}
+.text-btn{font-size:13px}
+.lesson-card{min-height:200px;padding:20px}
+.lesson-icon{width:48px;height:48px}
+.lesson-card h3{font-size:16px}
+.lesson-card p{font-size:13px;line-height:1.7}
+.lesson-meta,.lesson-category{font-size:11px}
+.tag{font-size:11px}
+.progress-panel>small{font-size:12px}
+.tip-panel h3,.progress-head h3{font-size:16px}
+.tip-panel p{font-size:13px}
+.intro h2{font-size:30px}
+.intro p{font-size:14px;line-height:1.7}
+.lesson-detail p,.lesson-detail li{font-size:16px;line-height:1.8}
+.reader-meta{font-size:12px}
+.reader-hero p{font-size:15px}
+.reader-introduction p,.reader-chapter>p,.reader-action>p{font-size:16px}
+.reader-example p,.reader-summary li,.reader-sources>p{font-size:15px}
+.reader-toc>b{font-size:11px}
+.reader-toc a{font-size:13px}
+.reader-chapter h3,.reader-action h3,.reader-summary h3{font-size:22px}
+.presentation-head h3{font-size:19px}
+.presentation-fullscreen{font-size:13px}
+.presentation-stage,.presentation-stage>div{min-height:430px}
+.presentation-title-slide>span,.presentation-lecture-slide>span,.presentation-action-slide>span,.presentation-summary-slide>span{font-size:11px}
+.presentation-title-slide h3{font-size:clamp(34px,4.7vw,56px)}
+.presentation-title-slide p{font-size:17px}
+.presentation-lecture-slide h3,.presentation-action-slide h3,.presentation-summary-slide h3{font-size:clamp(26px,3.2vw,38px)}
+.presentation-lecture-slide>p{font-size:16px}
+.presentation-lecture-slide aside strong{font-size:10px}
+.presentation-lecture-slide aside p{font-size:14px}
+.presentation-action-slide p{font-size:18px}
+.presentation-summary-slide li{font-size:14px}
+.presentation-controls>button{width:42px;height:42px}
+.presentation-dots button{width:9px;height:9px}
+.presentation-dots button.active{width:21px}
+.presentation-counter{font-size:12px}
+.reader-sources h3{font-size:19px}
+.reader-sources>p,.reader-sources>small{font-size:13px}
+.reader-sources a,.translated-source-link{font-size:13px!important}
+.expanded-learning>summary{font-size:15px}
+.expanded-learning-intro{font-size:14px}
+.expanded-page{padding:20px}
+.expanded-page-number{font-size:11px}
+.expanded-page h4{font-size:19px}
+.expanded-page p,.expanded-page li{font-size:14px}
+.lesson-download-status{font-size:13px}
+.lesson-search input,.lesson-filter,.saved-lessons-toggle{min-height:46px;font-size:14px}
+.quiz-start h2{font-size:24px}
+.quiz-start p{font-size:14px}
+.question-top{font-size:13px}
+.quiz-panel h3{font-size:20px}
+.answer-btn,.explanation{font-size:14px}
+.chat-header b{font-size:16px}
+.chat-header small,.assistant-note li{font-size:13px}
+.message{font-size:14px}
+.suggestions button{font-size:12px}
+.assistant-note h3{font-size:19px}
+.note-info p,.note-info b{font-size:12px}
+.safety-card h3{font-size:16px}
+.safety-card p,.safety-card>a{font-size:13px}
+.lab-case-head h3{font-size:22px}
+.lab-risk{font-size:10px}
+.fake-message{font-size:14px}
+.fake-message p,.fake-link{font-size:13px}
+.lab-question{font-size:17px}
+.lab-choice,.lab-feedback{font-size:14px}
+.lab-objective,.lab-checklist{font-size:13px}
+.auth-story-copy>p{font-size:16px}
+.auth-benefits{font-size:14px}
+.auth-heading h2{font-size:30px}
+.auth-heading>p{font-size:14px}
+.auth-tab{font-size:14px}
+.auth-form label{font-size:13px}
+.auth-form input{min-height:48px;font-size:14px}
+.auth-error,.auth-privacy,.auth-demo-note{font-size:12px}
+.activity-dialog h2{font-size:24px}
+.activity-summary,.activity-empty{font-size:14px}
+.activity-entry b{font-size:14px}
+.activity-entry small{font-size:12px}
+footer{font-size:12px}
 
 @media(max-width:780px){
-  .authenticated .nav-link{min-height:62px}
-  .authenticated .nav-link span:nth-child(2){font-size:9px}
-  .main{padding:18px 16px 21px}
-  .topbar h1{font-size:22px}
-  .welcome h2{font-size:clamp(29px,7vw,39px)}
-  .welcome-copy>p{font-size:14px}
-  .stats-grid{gap:10px}
-  .stat-card{min-height:82px;padding:12px 10px}
-  .stat-card small{font-size:11px}
-  .stat-card strong{font-size:19px}
-  .section-heading h2{font-size:20px}
-  .section-heading p{font-size:12px}
-  .lesson-card{min-height:190px;padding:15px}
-  .lesson-card h3{font-size:13px}
-  .lesson-card p{font-size:12px;line-height:1.6}
-  .intro h2{font-size:25px}
-  .intro p{font-size:13px}
-  .reader-hero h2{font-size:24px}
-  .reader-hero p,.reader-meta{font-size:12px}
-  .reader-toc a{font-size:12px}
-  .reader-chapter>p,.reader-introduction p,.reader-action>p{font-size:14px}
-  .reader-example p,.reader-summary li{font-size:13px}
-  .presentation-lecture-slide>p{font-size:14px}
-  .presentation-summary-slide li{font-size:12px}
-  .expanded-page p,.expanded-page li{font-size:13px}
-  .lab-case,.lab-score{padding:17px}
-  .lab-choice,.answer-btn{font-size:14px}
-  .message{font-size:14px}
-  .suggestions button{font-size:12px}
-  .auth-panel-wrap{padding:28px 24px}
+  .authenticated .nav-link{min-height:66px}
+  .authenticated .nav-link span:nth-child(2){font-size:10px}
+  .main{padding:20px 17px 23px}
+  .topbar h1{font-size:23px}
+  .welcome h2{font-size:clamp(30px,7vw,40px)}
+  .welcome-copy>p{font-size:15px}
+  .stats-grid{gap:11px}
+  .stat-card{min-height:86px;padding:14px 11px}
+  .stat-card small{font-size:12px}
+  .stat-card strong{font-size:20px}
+  .section-heading h2{font-size:21px}
+  .section-heading p{font-size:13px}
+  .lesson-card{min-height:200px;padding:16px}
+  .lesson-card h3{font-size:14px}
+  .lesson-card p{font-size:13px;line-height:1.6}
+  .intro h2{font-size:26px}
+  .intro p{font-size:14px}
+  .reader-hero h2{font-size:25px}
+  .reader-hero p,.reader-meta{font-size:13px}
+  .reader-toc a{font-size:13px}
+  .reader-chapter>p,.reader-introduction p,.reader-action>p{font-size:15px}
+  .reader-example p,.reader-summary li{font-size:14px}
+  .presentation-lecture-slide>p{font-size:15px}
+  .presentation-summary-slide li{font-size:13px}
+  .expanded-page p,.expanded-page li{font-size:14px}
+  .lab-case,.lab-score{padding:18px}
+  .lab-choice,.answer-btn{font-size:15px}
+  .message{font-size:15px}
+  .suggestions button{font-size:13px}
+  .auth-panel-wrap{padding:30px 25px}
 }
 
 @media(max-width:420px){
-  .main{padding:15px 12px 19px}
-  .authenticated .nav-link span:nth-child(2){font-size:9px}
-  .welcome{padding:21px 17px}
-  .welcome h2{font-size:29px}
-  .welcome-copy>p{font-size:14px}
-  .stat-card small{font-size:10px}
-  .lesson-card{min-height:190px;padding:13px}
-  .lesson-card h3{font-size:12px}
-  .lesson-card p{font-size:12px}
-  .intro h2{font-size:24px}
-  .reader-hero h2{font-size:22px}
-  .reader-chapter>p,.reader-introduction p,.reader-action>p{font-size:14px}
-  .expanded-page{padding:15px}
+  .main{padding:17px 13px 21px}
+  .authenticated .nav-link span:nth-child(2){font-size:10px}
+  .welcome{padding:23px 18px}
+  .welcome h2{font-size:30px}
+  .welcome-copy>p{font-size:15px}
+  .stat-card small{font-size:11px}
+  .lesson-card{min-height:200px;padding:14px}
+  .lesson-card h3{font-size:13px}
+  .lesson-card p{font-size:13px}
+  .intro h2{font-size:25px}
+  .reader-hero h2{font-size:23px}
+  .reader-chapter>p,.reader-introduction p,.reader-action>p{font-size:15px}
+  .expanded-page{padding:16px}
 }
 :root{--pastel-blue:#e9f2fc;--pastel-mint:#e8f4ee;--pastel-peach:#fbf0e5;--pastel-lilac:#f1ecf8;--pastel-rose:#f9ecef;--pastel-aqua:#e8f4f4;--pastel-lemon:#f8f3e5}
 .stat-card:nth-child(3n+1){background:linear-gradient(145deg,#fff,#edf4fc)}.stat-card:nth-child(3n+2){background:linear-gradient(145deg,#fff,#eaf5ef)}.stat-card:nth-child(3n){background:linear-gradient(145deg,#fff,#fbf1e5)}
