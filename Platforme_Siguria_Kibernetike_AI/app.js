@@ -584,26 +584,38 @@ function buildPresentationSlides(lesson,chapters,action){
 }
 function buildExpandedLessonPages(lesson,chapters,action,sources){
   const points=lesson.points||[];
-  const firstChapter=chapters[0]||{title:lesson.title,paragraphs:[lesson.body],example:lesson.short};
-  const finalChapter=chapters[chapters.length-1]||firstChapter;
   const pages=[
     {title:lesson.title,paragraphs:[lesson.short,lesson.body],bullets:[`${lesson.level} · ${lesson.category}`,`Kohë e sugjeruar: ${lesson.time}`]},
     {title:"Çfarë do të mësosh",paragraphs:["Në fund të këtij materiali, përdoruesi duhet të jetë në gjendje të shpjegojë rrezikun, të zgjedhë masa parandaluese dhe të dijë ku të kërkojë ndihmë."],bullets:points},
     {title:"Harta e ligjëratës",paragraphs:["Ndiq kapitujt sipas rendit. Për çdo kapitull, shëno një ide të re, një shembull nga jeta e përditshme dhe një veprim që mund ta zbatosh."],bullets:chapters.map((chapter,index)=>`${String(index+1).padStart(2,"0")}. ${chapter.title}`)}
   ];
-  chapters.forEach((chapter,index)=>pages.push({
-    title:`Kapitulli ${String(index+1).padStart(2,"0")}: ${chapter.title}`,
-    paragraphs:[...(chapter.paragraphs||[]),chapter.example?`Shembull praktik: ${chapter.example}`:""]
-  }));
-  const scenario=(chapter,label)=>({
+  const workbookActivities=[
+    {title:"Ndalo para se të veprosh",context:"Të vjen një kërkesë e papritur dhe urgjente që të nxit të ndash të dhëna ose të ndryshosh një cilësim.",prompts:["Cila pjesë e kërkesës duhet verifikuar?","Si e kontrollon dërguesin pa përdorur lidhjen e mesazhit?","Cili është veprimi më i sigurt derisa ta verifikosh?"]},
+    {title:"Verifiko informacionin",context:"Një njoftim pretendon se llogaria ose pajisja jote kërkon veprim të menjëhershëm.",prompts:["Cilin burim zyrtar mund ta kontrollosh vetë?","Çfarë prove do të ruash pa përcjellë lidhjen e dyshimtë?","Kë mund të kontaktosh nëse njoftimi prek punën ose pagesat?"]},
+    {title:"Mbro pajisjen",context:"Po përdor një pajisje që mund të humbet, ndahet me të tjerë ose nuk përditësohet rregullisht.",prompts:["Cila masë e kufizon qasjen e paautorizuar?","Si kontrollon përditësimet nga burimi zyrtar?","Çfarë të dhënash duhet të mos mbeten të hapura?"]},
+    {title:"Kontrollo qasjet",context:"Një aplikacion ose shërbim kërkon qasje që mund të mos i nevojitet për funksionin e tij.",prompts:["Cila leje është e domosdoshme dhe cila jo?","Ku mund t’i rishikosh ose t’i heqësh lejet?","Si e konfirmon se ndryshimi u ruajt?"]},
+    {title:"Përgatit rikuperimin",context:"Nuk mund të hysh në një llogari ose nuk e ke më pajisjen kryesore në dispozicion.",prompts:["Cila metodë zyrtare rikuperimi është e sigurt?","Cilat llogari të tjera mund të varen prej saj?","Kujt duhet t’i kërkosh ndihmë nëse rikuperimi dështon?"]},
+    {title:"Ruaj provat dhe raporto",context:"Vëren aktivitet që nuk e njeh dhe duhet të vendosësh si ta raportosh pa e përhapur më tej.",prompts:["Cilat hollësi mund të regjistrosh pa ekspozuar të dhëna sekrete?","Cili është kanali zyrtar i raportimit?","Cilin veprim duhet ta shmangësh derisa të marrësh udhëzim?"]},
+    {title:"Ndaj informacionin me kujdes",context:"Duhet të dërgosh një dokument ose informacion te një person tjetër.",prompts:["Kush ka nevojë realisht për qasje?","Cila leje minimale mjafton për detyrën?","Kur duhet ta rishikosh ose ta heqësh qasjen?"]},
+    {title:"Krijo një rutinë sigurie",context:"Dëshiron të kthesh një masë sigurie në zakon që mund ta kontrollosh rregullisht.",prompts:["Cilin hap të vogël do ta bësh sot?","Kur do ta rishikosh përsëri dhe si do ta kujtosh?","Cila shenjë tregon se duhet të kërkosh ndihmë?"]}
+  ];
+  chapters.forEach((_,index)=>{
+    const activity=workbookActivities[index%workbookActivities.length];
+    pages.push({
+      title:`Fletë pune ${String(index+1).padStart(2,"0")}: ${activity.title}`,
+      paragraphs:[activity.context,`Lidhe rastin me mësimin “${lesson.title}” dhe përdor këtë pikë si pikënisje: ${points[index%Math.max(1,points.length)]||action}`],
+      prompts:activity.prompts
+    });
+  });
+  const scenario=(label,context)=>({
     title:label,
-    paragraphs:[`Situata lidhet me temën “${chapter.title}”. ${chapter.example||lesson.body}`,"Analizoje rastin pa ndarë fjalëkalime, kode verifikimi ose të dhëna personale. Qëllimi është të zgjedhësh një hap mbrojtës dhe ta verifikosh përmes një kanali të besuar."],
+    paragraphs:[context,"Analizoje rastin pa ndarë fjalëkalime, kode verifikimi ose të dhëna personale. Qëllimi është të zgjedhësh një hap mbrojtës dhe ta verifikosh përmes një kanali të besuar."],
     prompts:["Cila llogari, pajisje ose e dhënë duhet mbrojtur?","Cili është veprimi më i sigurt dhe si mund ta verifikosh?","Kë duhet të njoftosh nëse rasti prek një llogari pune, shkolle ose pagesë?"]
   });
   pages.push(
     {title:"Harta e rrezikut",paragraphs:[`Për temën “${lesson.title}”, fillo duke identifikuar asetet që kanë vlerë: llogaritë, pajisjet, dokumentet ose të dhënat personale. Pastaj shëno çfarë mund t’i rrezikojë dhe çfarë pasoje do të kishte një incident.`],bullets:["Aseti: çfarë dëshiron të mbrosh?","Rreziku: çfarë mund të ndodhë?","Masa: cili hap e ul rrezikun?","Rikuperimi: si kthehet qasja në mënyrë të sigurt?"]},
-    scenario(firstChapter,"Studim rasti 1: vëzhgo para se të veprosh"),
-    scenario(finalChapter,"Studim rasti 2: verifiko dhe kërko ndihmë"),
+    scenario("Studim rasti 1: vëzhgo para se të veprosh",`Një kërkesë e papritur lidhet me “${lesson.title}” dhe të kërkon të veprosh menjëherë.`),
+    scenario("Studim rasti 2: verifiko dhe kërko ndihmë",`Pas një njoftimi për “${lesson.title}”, vëren një ndryshim që nuk e ke bërë vetë.`),
     {title:"Rrjedha e sigurt e vendimmarrjes",paragraphs:["Kur një mesazh, faqe ose kërkesë të duket e pazakontë, mos u nxito. Ndale veprimin, kontrollo burimin nga kanali zyrtar dhe zgjidh hapin me rrezikun më të ulët."],bullets:["Ndalo veprimin që po të kërkohet.","Kontrollo dërguesin, adresën dhe kontekstin.","Verifiko përmes aplikacionit ose numrit zyrtar.","Vepro vetëm pasi të jesh i sigurt; raporto dyshimet."]},
     {title:"Listë kontrolli parandaluese",paragraphs:[`Përdore këtë listë për të rishikuar mbrojtjen tënde për “${lesson.title}”. Shëno vetëm hapat që i ke verifikuar realisht.`],bullets:points.map(point=>`☐ ${point}`)},
     {title:"Ushtrim praktik: zbato një masë sot",paragraphs:[action||"Zgjidh një hap të vogël dhe zbatoje në një llogari ose pajisje që e administron vetë.","Mos përdor llogari të dikujt tjetër dhe mos ndaj të dhëna sekrete gjatë ushtrimit."],prompts:["Cilin hap do të zbatosh?","Çfarë prove të sigurt tregon se cilësimi u ruajt?","Çfarë mbetet për t’u kontrolluar më vonë?"]},
@@ -612,7 +624,7 @@ function buildExpandedLessonPages(lesson,chapters,action,sources){
     {title:"Vendosja e përparësive",paragraphs:["Kur koha është e kufizuar, fillo nga llogaria ose pajisja që mund të shkaktojë dëmin më të madh. Email-i kryesor, llogaritë financiare dhe qasja në dokumente të rëndësishme zakonisht kërkojnë vëmendje të hershme."],prompts:["Cilat janë tri llogaritë ose pajisjet më të rëndësishme për këtë temë?","Cila masë ka ndikimin më të madh me përpjekjen më të vogël?","Cilin hap duhet ta shtysh derisa të kesh ndihmë nga administratori?"]},
     {title:"Kontrollo njohuritë",paragraphs:["Për secilën pyetje, zgjidh pikën nga mësimi që mbështet vendimin më të sigurt."],prompts:points.slice(0,5).map((point,index)=>`Pyetja ${index+1}: Cila masë nga mësimi të ndihmon më shumë në këtë rast? Përgjigjja jote: ____________________`)},
     {title:"Përgjigjet dhe arsyetimi",paragraphs:["Përgjigjet e mëposhtme përmbledhin udhëzimet e mësimit. Në situata reale, ndiq gjithmonë udhëzimet zyrtare të shërbimit ose organizatës."],bullets:points.slice(0,5).map((point,index)=>`Pyetja ${index+1}: ${point}`)},
-    {title:"Fjalët kyçe të mësimit",paragraphs:chapters.slice(0,6).map(chapter=>`${chapter.title}: ${(chapter.paragraphs||[])[0]||lesson.body}`)},
+    {title:"Fjalorth i sigurisë digjitale",bullets:["Aset: llogari, pajisje ose informacion që duhet mbrojtur.","Rrezik: mundësia që një ngjarje të shkaktojë dëm.","Verifikim: kontroll i pavarur përmes burimit zyrtar.","Incident: ngjarje që prek ose mund të prekë sigurinë.","Rikuperim: hapa të sigurt për kthimin e qasjes ose të dhënave."]},
     {title:"Pyetje për diskutim",paragraphs:["Përdori këto pyetje për diskutim në klasë, familje ose grup pune. Mos përfshi emra, kode apo hollësi që mund të ekspozojnë një llogari reale."],prompts:["Cili zakon i vogël do ta ulte rrezikun më shumë?","Si do ta verifikoje një kërkesë urgjente pa përdorur lidhjen e saj?","Çfarë informacioni duhet të ruhet si provë pas incidentit?","Kujt mund t’i kërkosh ndihmë dhe cili është kanali zyrtar?"]},
     {title:"Plan praktik 7-ditor",paragraphs:["Zgjidh një hap të realizueshëm në ditë. Nëse nuk mund ta zbatosh një hap, shëno çfarë ndihme ose informacioni të mungon."],bullets:Array.from({length:7},(_,index)=>`Dita ${index+1}: ${points[index%Math.max(1,points.length)]||action}`)},
     {title:"Plan personal 30-ditor",paragraphs:["Përparimi i qëndrueshëm vjen nga rishikimi periodik, jo nga ndryshimi i shumë cilësimeve pa plan. Zgjidh katër pika kontrolli dhe ruaj vetëm shënime që nuk përmbajnë të dhëna sekrete."],bullets:["Java 1: rishiko masat bazë të mësimit.","Java 2: kontrollo cilësimet dhe mënyrat e rikuperimit.","Java 3: provo një ushtrim ose rikthim të sigurt.","Java 4: hiq qasjet e panevojshme dhe përditëso planin."]},
@@ -705,7 +717,7 @@ function openLesson(id){
     <div class="reader-layout"><nav class="reader-toc" aria-label="Përmbajtja e mësimit"><b>NË KËTË MËSIM</b>${chapters.map((chapter,index)=>`<a href="#lesson-${id}-chapter-${index+1}"><span>${String(index+1).padStart(2,"0")}</span>${chapter.title}</a>`).join("")}<a href="#lesson-${id}-summary"><span>✓</span>Pikat kryesore</a><a href="#lesson-${id}-sources"><span>↗</span>Burimet</a></nav>
     <div class="reader-content"><section class="reader-introduction"><span class="section-kicker">HYRJE</span><p>${lesson.body}</p></section>
     <section class="lesson-presentation" id="lesson-presentation" aria-label="Prezantimi i ligjeratës">
-      <div class="presentation-head"><div><span class="section-kicker">PREZANTIMI I MËSIMIT</span><h3>Ligjeratë si PowerPoint</h3></div><button type="button" class="presentation-fullscreen" id="presentation-fullscreen" aria-label="Hape prezantimin në ekran të plotë">⛶ Ekran i plotë</button></div>
+      <div class="presentation-head"><div><span class="section-kicker">PREZANTIMI I MËSIMIT</span></div><button type="button" class="presentation-fullscreen" id="presentation-fullscreen" aria-label="Hape prezantimin në ekran të plotë">⛶ Ekran i plotë</button></div>
       <div class="presentation-stage" id="presentation-stage" aria-live="polite"></div>
       <div class="presentation-controls"><button type="button" id="presentation-prev" aria-label="Sllajdi paraprak">←</button><div class="presentation-dots" id="presentation-dots" aria-label="Zgjidh sllajdin"></div><span class="presentation-counter" id="presentation-counter">1 / 1</span><button type="button" id="presentation-next" aria-label="Sllajdi tjetër">→</button></div>
     </section>
@@ -725,7 +737,6 @@ function openLesson(id){
     downloadStatus.textContent="Dokumenti Word u shkarkua.";
   });
   const presentationSlides=buildPresentationSlides(lesson,chapters,reading.action);
-  detail.querySelector(".presentation-head h3").textContent=`Ligjeratë si PowerPoint · ${presentationSlides.length} sllajde`;
   let presentationIndex=0;
   const stage=detail.querySelector("#presentation-stage");
   const counter=detail.querySelector("#presentation-counter");
