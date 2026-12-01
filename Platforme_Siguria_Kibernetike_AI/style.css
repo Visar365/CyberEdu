@@ -336,3 +336,12 @@ body.dark-mode .intro .section-kicker{border-color:#405347;background:#29362e;co
 body.dark-mode .report-panel,body.dark-mode .incident-panel,body.dark-mode .achievement-panel,body.dark-mode .progress-panel,body.dark-mode .tip-panel,body.dark-mode .quiz-panel{background:#202b25}
 body.dark-mode .tip-icon,body.dark-mode .lab-icon,body.dark-mode .quiz-big-icon{background:#2c3931;color:#c9d8cd}
 body.dark-mode .lab-score-ring{border-color:#405347;background:conic-gradient(#70ad7b var(--score),#405442 var(--score))}
+
+/* Slightly enlarge muted descriptions and supporting labels. */
+.self-check-panel .section-kicker,.report-panel .section-kicker{font-size:13px}
+.self-check-copy p,.report-head p,.incident-panel>div:first-child p{font-size:14px;line-height:1.75}
+.security-score>small{font-size:12px;line-height:1.55}
+.check-questions p{font-size:13px}
+.check-options button,.incident-actions button{font-size:13px;line-height:1.5}
+.report-metrics span{font-size:13px}
+.incident-guidance{font-size:14px}
