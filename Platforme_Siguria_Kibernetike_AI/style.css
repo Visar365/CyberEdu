@@ -159,3 +159,26 @@ body{background:radial-gradient(ellipse at 82% 4%,#e6f1ed 0,transparent 30%),rad
 body.dark-mode .welcome{border-color:#405347;background:radial-gradient(ellipse at 80% 50%,#4a4034 0,transparent 40%),linear-gradient(115deg,#263a32,#2b3743 58%,#37313f);color:#e8f1e9}
 body.dark-mode .welcome h2,body.dark-mode .welcome-copy>p,body.dark-mode .welcome-kicker,body.dark-mode .hero-proof{color:#e8f1e9}.dark-mode .float-card{background:#202b25e8;border-color:#53675d;color:#dce8dc}.dark-mode .lab-case,.dark-mode .lab-score{border-color:#405347;background:linear-gradient(145deg,#202b25,#1b2821)}
 body.dark-mode .lesson-card:nth-child(n),body.dark-mode .safety-card:nth-child(n){background:#202b25}
+:root{--pastel-blue:#e9f2fc;--pastel-mint:#e8f4ee;--pastel-peach:#fbf0e5;--pastel-lilac:#f1ecf8;--pastel-rose:#f9ecef;--pastel-aqua:#e8f4f4;--pastel-lemon:#f8f3e5}
+.stat-card:nth-child(3n+1){background:linear-gradient(145deg,#fff,#edf4fc)}.stat-card:nth-child(3n+2){background:linear-gradient(145deg,#fff,#eaf5ef)}.stat-card:nth-child(3n){background:linear-gradient(145deg,#fff,#fbf1e5)}
+.lesson-card,.safety-card{--card-tint:#eff5fb;--card-accent:#a8c7e6;--icon-tint:#e1edf9;--icon-ink:#537597;position:relative;overflow:hidden;border-color:#e0e8ed;background:linear-gradient(145deg,#fff,var(--card-tint));}
+.lesson-card:before,.safety-card:before{position:absolute;inset:0 0 auto;height:5px;border-radius:16px 16px 0 0;background:var(--card-accent);content:"";opacity:.9;pointer-events:none}
+.lesson-card:nth-child(7n+2),.safety-card:nth-child(7n+2){--card-tint:#edf6f1;--card-accent:#9ccbb2;--icon-tint:#e0f0e7;--icon-ink:#4e8066}
+.lesson-card:nth-child(7n+3),.safety-card:nth-child(7n+3){--card-tint:#fbf2e9;--card-accent:#e5b58c;--icon-tint:#f8ead9;--icon-ink:#926d48}
+.lesson-card:nth-child(7n+4),.safety-card:nth-child(7n+4){--card-tint:#f3eef9;--card-accent:#b9a7d8;--icon-tint:#eee7f7;--icon-ink:#75628e}
+.lesson-card:nth-child(7n+5),.safety-card:nth-child(7n+5){--card-tint:#faeef0;--card-accent:#dfa8b1;--icon-tint:#f7e5e9;--icon-ink:#97616b}
+.lesson-card:nth-child(7n+6),.safety-card:nth-child(7n+6){--card-tint:#edf6f6;--card-accent:#91c7c8;--icon-tint:#e0f0f0;--icon-ink:#4d7e80}
+.lesson-card:nth-child(7n),.safety-card:nth-child(7n){--card-tint:#f8f4e8;--card-accent:#d9c17b;--icon-tint:#f4efd9;--icon-ink:#867344}
+.lesson-icon,.safety-card .safety-icon{background:var(--icon-tint);color:var(--icon-ink);box-shadow:none}
+.intro .section-kicker{display:inline-flex;align-items:center;padding:5px 9px;border:1px solid #dfe8ef;border-radius:999px;background:var(--pastel-blue);color:#557694}
+#quiz .intro .section-kicker{border-color:#e4dcef;background:var(--pastel-lilac);color:#75628e}
+#lab .intro .section-kicker{border-color:#f0dfcc;background:var(--pastel-peach);color:#926d48}
+#safety .intro .section-kicker{border-color:#dbece2;background:var(--pastel-mint);color:#4e8066}
+.report-panel{background:linear-gradient(120deg,#f3f7fc,#fffaf3)}.incident-panel{background:linear-gradient(120deg,#fff4f0,#fbf0f2)}.achievement-panel{background:linear-gradient(120deg,#f5f1fa,#eff6f1)}.progress-panel{background:linear-gradient(120deg,#edf4fc,#f1f7f2)}.tip-panel{background:linear-gradient(120deg,#f2eef9,#fff4e9)}
+.tip-icon{background:#e9e1f4;color:#776491}.lab-icon{background:#faead9;color:#9a754f}.quiz-big-icon{background:#eee7f7;color:#75628e}.lab-score-ring{border-color:#d9e8e4;background:conic-gradient(#84b9a3 var(--score),#f0e8d9 var(--score))}
+body.dark-mode .stat-card:nth-child(n){background:#202b25}
+body.dark-mode .lesson-card:before,body.dark-mode .safety-card:before{opacity:.55}
+body.dark-mode .intro .section-kicker{border-color:#405347;background:#29362e;color:#c3d6c9}
+body.dark-mode .report-panel,body.dark-mode .incident-panel,body.dark-mode .achievement-panel,body.dark-mode .progress-panel,body.dark-mode .tip-panel,body.dark-mode .quiz-panel{background:#202b25}
+body.dark-mode .tip-icon,body.dark-mode .lab-icon,body.dark-mode .quiz-big-icon{background:#2c3931;color:#c9d8cd}
+body.dark-mode .lab-score-ring{border-color:#405347;background:conic-gradient(#70ad7b var(--score),#405442 var(--score))}
