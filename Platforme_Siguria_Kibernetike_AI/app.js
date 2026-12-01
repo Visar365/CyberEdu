@@ -542,20 +542,44 @@ function renderLessonCatalog(){
   document.querySelectorAll("#all-lessons [data-lesson]").forEach(card=>{const open=()=>openLesson(Number(card.dataset.lesson));card.addEventListener("click",open);card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();open()}})});
 }
 function buildPresentationSlides(lesson,chapters,action){
+  const points=lesson.points||[];
   const slides=[
     {kicker:`MODULI ${String(lesson.id).padStart(2,"0")} · ${lesson.category.toUpperCase()}`,title:lesson.title,body:lesson.short,kind:"title"}
   ];
+  slides.push(
+    {kicker:"OBJEKTIVAT",title:"Çfarë do të dish pas ligjëratës?",points,kind:"summary"},
+    {kicker:"RRUGËTIMI I MËSIMIT",title:"Temat që do të trajtojmë",points:chapters.map((chapter,index)=>`${String(index+1).padStart(2,"0")}. ${chapter.title}`),kind:"summary"}
+  );
   chapters.forEach((chapter,index)=>{
+    const paragraphs=(chapter.paragraphs||[]).filter(Boolean);
+    const split=Math.ceil(paragraphs.length/2);
     slides.push({
       kicker:`KAPITULLI ${String(index+1).padStart(2,"0")}`,
       title:chapter.title,
-      paragraphs:chapter.paragraphs||[],
+      paragraphs:paragraphs.slice(0,split),
       example:chapter.example||"",
       kind:"lecture"
     });
+    slides.push({
+      kicker:`ZBATO NË PRAKTIKË · KAPITULLI ${String(index+1).padStart(2,"0")}`,
+      title:`Zbato: ${chapter.title}`,
+      paragraphs:[...paragraphs.slice(split),`Pikë veprimi: ${points[index%Math.max(1,points.length)]||action}`],
+      kind:"lecture"
+    });
   });
-  slides.push({kicker:"PROVO TA ZBATOSH",title:"Një hap i vogël për sot",body:action,kind:"action"});
-  slides.push({kicker:"PËRMBLEDHJE",title:"Mbaj mend këto pika",points:lesson.points||[],kind:"summary"});
+  const firstChapter=chapters[0]||{title:lesson.title,paragraphs:[lesson.body],example:lesson.short};
+  slides.push(
+    {kicker:"ANALIZO RREZIKUN",title:"Çfarë duhet mbrojtur?",paragraphs:[`Për temën “${lesson.title}”, identifiko llogarinë, pajisjen ose të dhënat që kanë më shumë rëndësi. Pastaj mendo çfarë mund t’i rrezikojë dhe çfarë pasoje do të kishte një incident.`],example:"Aseti → rreziku → pasoja → masa parandaluese.",kind:"lecture"},
+    {kicker:"RAST STUDIMOR",title:`Situatë praktike: ${firstChapter.title}`,paragraphs:[firstChapter.paragraphs?.[0]||lesson.body,"Ndalo para se të veprosh. Verifiko kërkesën përmes një kanali të besuar dhe zgjidh hapin me rrezikun më të ulët."],example:firstChapter.example||lesson.short,kind:"lecture"},
+    {kicker:"LISTË KONTROLLI",title:"Masat kryesore të mbrojtjes",points,kind:"summary"},
+    {kicker:"VENDIMMARRJA",title:"Rrjedha e sigurt e veprimit",points:["Ndalo veprimin që po të kërkohet.","Kontrollo burimin, adresën dhe kontekstin.","Verifiko përmes aplikacionit ose kontaktit zyrtar.","Vepro vetëm kur je i sigurt; raporto dyshimet."],kind:"summary"},
+    {kicker:"USHTRIM I UDHËHEQUR",title:"Provoje një hap të sigurt sot",body:action,kind:"action"},
+    {kicker:"PLAN PRAKTIK",title:"Shtatë hapa për shtatë ditë",points:Array.from({length:7},(_,index)=>`Dita ${index+1}: ${points[index%Math.max(1,points.length)]||action}`),kind:"summary"},
+    {kicker:"KONTROLLO NJOHURITË",title:"Pyetje për reflektim",points:points.map((point,index)=>`Pyetja ${index+1}: Si do ta zbatoje në praktikë — ${point}`),kind:"summary"},
+    {kicker:"PËRGJIGJET",title:"Përgjigjet bazë dhe arsyetimi",points,kind:"summary"},
+    {kicker:"NËSE NDODH INCIDENT",title:"Vepro me qetësi dhe kërko ndihmë",paragraphs:["Mos vazhdo me kërkesën e dyshimtë dhe mos ndaj kode ose të dhëna të tjera. Ruaj mesazhin si provë, siguro llogarinë nga faqja zyrtare dhe njofto personin ose organizatën përkatëse."],example:"Për llogari pune ose shkolle kontakto IT-në; për pagesa kontakto bankën në numrin zyrtar.",kind:"lecture"},
+    {kicker:"PËRMBLEDHJE",title:"Mbaj mend këto pika",points,kind:"summary"}
+  );
   return slides;
 }
 function buildExpandedLessonPages(lesson,chapters,action,sources){
@@ -701,6 +725,7 @@ function openLesson(id){
     downloadStatus.textContent="Dokumenti Word u shkarkua.";
   });
   const presentationSlides=buildPresentationSlides(lesson,chapters,reading.action);
+  detail.querySelector(".presentation-head h3").textContent=`Ligjeratë si PowerPoint · ${presentationSlides.length} sllajde`;
   let presentationIndex=0;
   const stage=detail.querySelector("#presentation-stage");
   const counter=detail.querySelector("#presentation-counter");
