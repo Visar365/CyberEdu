@@ -541,6 +541,23 @@ function renderLessonCatalog(){
   if(!visible.length){const message=document.createElement("p");message.id="lesson-empty";message.className="lesson-empty";message.textContent=showFavoritesOnly&&!favorites.length?"Nuk ke ruajtur ende mësime të preferuara. Hape një mësim dhe zgjidh “Ruaje te të preferuarat”.":"Nuk u gjet asnjë mësim. Ndrysho fjalën e kërkimit ose filtrin.";document.getElementById("all-lessons").after(message)}
   document.querySelectorAll("#all-lessons [data-lesson]").forEach(card=>{const open=()=>openLesson(Number(card.dataset.lesson));card.addEventListener("click",open);card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();open()}})});
 }
+function buildPresentationSlides(lesson,chapters,action){
+  const slides=[
+    {kicker:`MODULI ${String(lesson.id).padStart(2,"0")} · ${lesson.category.toUpperCase()}`,title:lesson.title,body:lesson.short,kind:"title"}
+  ];
+  chapters.forEach((chapter,index)=>{
+    slides.push({
+      kicker:`KAPITULLI ${String(index+1).padStart(2,"0")}`,
+      title:chapter.title,
+      paragraphs:chapter.paragraphs||[],
+      example:chapter.example||"",
+      kind:"lecture"
+    });
+  });
+  slides.push({kicker:"PROVO TA ZBATOSH",title:"Një hap i vogël për sot",body:action,kind:"action"});
+  slides.push({kicker:"PËRMBLEDHJE",title:"Mbaj mend këto pika",points:lesson.points||[],kind:"summary"});
+  return slides;
+}
 function openLesson(id){
   const lesson=lessons.find(item=>item.id===id);if(!lesson)return;
   const reading=lessonReading[id]||{action:lesson.action||lessonAdvancedReading[id]?.action||"Zgjidh një hap të vogël dhe zbatoje sot."};
@@ -552,11 +569,61 @@ function openLesson(id){
     <div class="reader-hero"><span class="reader-icon">${lesson.icon}</span><div><span class="reader-meta">${lesson.level} <span>·</span> ${lesson.time} lexim <span>·</span> ${chapters.length} kapituj</span><h2>${lesson.title}</h2><p>${lesson.short}</p></div></div>
     <div class="reader-layout"><nav class="reader-toc" aria-label="Përmbajtja e mësimit"><b>NË KËTË MËSIM</b>${chapters.map((chapter,index)=>`<a href="#lesson-${id}-chapter-${index+1}"><span>${String(index+1).padStart(2,"0")}</span>${chapter.title}</a>`).join("")}<a href="#lesson-${id}-summary"><span>✓</span>Pikat kryesore</a><a href="#lesson-${id}-sources"><span>↗</span>Burimet</a></nav>
     <div class="reader-content"><section class="reader-introduction"><span class="section-kicker">HYRJE</span><p>${lesson.body}</p></section>
+    <section class="lesson-presentation" id="lesson-presentation" aria-label="Prezantimi i ligjeratës">
+      <div class="presentation-head"><div><span class="section-kicker">PREZANTIMI I MËSIMIT</span><h3>Ligjeratë si PowerPoint</h3></div><button type="button" class="presentation-fullscreen" id="presentation-fullscreen" aria-label="Hape prezantimin në ekran të plotë">⛶ Ekran i plotë</button></div>
+      <div class="presentation-stage" id="presentation-stage" aria-live="polite"></div>
+      <div class="presentation-controls"><button type="button" id="presentation-prev" aria-label="Sllajdi paraprak">←</button><div class="presentation-dots" id="presentation-dots" aria-label="Zgjidh sllajdin"></div><span class="presentation-counter" id="presentation-counter">1 / 1</span><button type="button" id="presentation-next" aria-label="Sllajdi tjetër">→</button></div>
+    </section>
     ${chapters.map((chapter,index)=>`<article class="reader-chapter" id="lesson-${id}-chapter-${index+1}"><span class="reader-chapter-number">KAPITULLI ${String(index+1).padStart(2,"0")}</span><h3>${chapter.title}</h3>${chapter.paragraphs.map(paragraph=>`<p>${paragraph}</p>`).join("")}<aside class="reader-example"><span>✦ SHEMBULL NGA JETA E PËRDITSHME</span><p>${chapter.example}</p></aside></article>`).join("")}
     <section class="reader-action"><span class="section-kicker">PROVO TA ZBATOSH</span><h3>Një hap i vogël për sot</h3><p>${reading.action}</p></section>
     <section id="lesson-${id}-summary" class="reader-summary"><span class="section-kicker">PËRMBLEDHJE</span><h3>Mbaj mend këto pika</h3><ul>${lesson.points.map(point=>`<li>${point}</li>`).join("")}</ul></section>
     <section class="reader-sources" id="lesson-${id}-sources"><span class="section-kicker">BURIME TË VERIFIKUESHME</span><h3>Lexim i mëtejshëm nga burime zyrtare</h3><p>Materiali mësimor është përmbledhur në shqip nga udhëzimet e mëposhtme. Përkthimi automatik mund të mos jetë i saktë në çdo hollësi; lidhja origjinale mbetet e disponueshme për verifikim.</p><ul>${sources.map(source=>`<li><a href="${source.url}" target="_blank" rel="noopener noreferrer">${source.name}<span aria-hidden="true"> ↗</span></a><a class="translated-source-link" href="${translatedSourceUrl(source.url)}" target="_blank" rel="noopener noreferrer" aria-label="Lexo në shqip me përkthim automatik: ${source.name}">Lexo në shqip ↗</a></li>`).join("")}</ul><small>Burimet i përkasin institucioneve publike ose standardeve teknike; përkthimi automatik ofrohet nga Google Translate.</small></section>
     <div class="lesson-detail-actions"><button class="secondary-btn" id="toggle-favorite" type="button">${favorites.includes(id)?"★ Ruajtur te të preferuarat":"☆ Ruaje te të preferuarat"}</button><button class="primary-btn" id="mark-complete">${completed.includes(id)?"Mësimi u përfundua ✓":"E lexova, shënoje si të përfunduar"}</button></div></div></div>`;
+  const presentationSlides=buildPresentationSlides(lesson,chapters,reading.action);
+  let presentationIndex=0;
+  const stage=detail.querySelector("#presentation-stage");
+  const counter=detail.querySelector("#presentation-counter");
+  const dots=detail.querySelector("#presentation-dots");
+  dots.innerHTML=presentationSlides.map((_,index)=>`<button type="button" class="${index===0?"active":""}" data-slide="${index}" aria-label="Hap sllajdin ${index+1}"></button>`).join("");
+  const renderPresentation=()=>{
+    const slide=presentationSlides[presentationIndex];
+    let content="";
+    if(slide.kind==="title"){
+      content=`<div class="presentation-title-slide"><span>${slide.kicker}</span><h3>${slide.title}</h3><p>${slide.body}</p><b>${lesson.icon}</b></div>`;
+    }else if(slide.kind==="lecture"){
+      content=`<div class="presentation-lecture-slide"><span>${slide.kicker}</span><h3>${slide.title}</h3>${slide.paragraphs.map(paragraph=>`<p>${paragraph}</p>`).join("")}${slide.example?`<aside><strong>SHEMBULL PRAKTIK</strong><p>${slide.example}</p></aside>`:""}</div>`;
+    }else if(slide.kind==="action"){
+      content=`<div class="presentation-action-slide"><span>${slide.kicker}</span><h3>${slide.title}</h3><p>${slide.body}</p></div>`;
+    }else{
+      content=`<div class="presentation-summary-slide"><span>${slide.kicker}</span><h3>${slide.title}</h3><ul>${slide.points.map(point=>`<li>${point}</li>`).join("")}</ul></div>`;
+    }
+    stage.innerHTML=content;
+    stage.dataset.slideKind=slide.kind;
+    counter.textContent=`${presentationIndex+1} / ${presentationSlides.length}`;
+    dots.querySelectorAll("[data-slide]").forEach((dot,index)=>dot.classList.toggle("active",index===presentationIndex));
+    detail.querySelector("#presentation-prev").disabled=presentationIndex===0;
+    detail.querySelector("#presentation-next").disabled=presentationIndex===presentationSlides.length-1;
+  };
+  const movePresentation=(direction)=>{
+    presentationIndex=Math.max(0,Math.min(presentationSlides.length-1,presentationIndex+direction));
+    renderPresentation();
+  };
+  detail.querySelector("#presentation-prev").addEventListener("click",()=>movePresentation(-1));
+  detail.querySelector("#presentation-next").addEventListener("click",()=>movePresentation(1));
+  dots.querySelectorAll("[data-slide]").forEach(dot=>dot.addEventListener("click",()=>{presentationIndex=Number(dot.dataset.slide);renderPresentation()}));
+  detail.querySelector("#presentation-fullscreen").addEventListener("click",async()=>{
+    const presentation=detail.querySelector("#lesson-presentation");
+    try{
+      if(document.fullscreenElement)await document.exitFullscreen();
+      else if(presentation.requestFullscreen)await presentation.requestFullscreen();
+    }catch{}
+  });
+  detail.addEventListener("keydown",event=>{
+    if(event.target.closest("button,a,input,textarea,select"))return;
+    if(event.key==="ArrowLeft")movePresentation(-1);
+    if(event.key==="ArrowRight")movePresentation(1);
+  });
+  renderPresentation();
   detail.querySelector(".detail-close").addEventListener("click",()=>detail.classList.add("hidden"));
   document.getElementById("toggle-favorite").addEventListener("click",()=>{
     favorites=favorites.includes(id)?favorites.filter(savedId=>savedId!==id):[...favorites,id];
