@@ -668,6 +668,17 @@ function buildPresentationSlides(lesson,chapters,action){
       paragraphs:[...paragraphs.slice(split),`Pikë veprimi: ${points[index%Math.max(1,points.length)]||action}`],
       kind:"lecture"
     });
+    slides.push({
+      kicker:`PRAKTIKË E UDHËHEQUR · KAPITULLI ${String(index+1).padStart(2,"0")}`,
+      title:`Zgjidh rastin: ${chapter.title}`,
+      paragraphs:[
+        `Rasti: ${chapter.example||paragraphs[0]||lesson.body}`,
+        "Përcakto çfarë duhet mbrojtur, identifiko shenjën kryesore të rrezikut dhe zgjidh një veprim që mund ta verifikosh.",
+        `Hapi për t’u zbatuar: ${points[index%Math.max(1,points.length)]||action} Pastaj kontrollo rezultatin nga burimi ose cilësimi zyrtar.`
+      ],
+      example:"Përgjigjja e mirë emërton rrezikun, zgjedh një veprim të sigurt dhe shpjegon si verifikohet pa zbuluar sekrete.",
+      kind:"lecture"
+    });
   });
   const firstChapter=chapters[0]||{title:lesson.title,paragraphs:[lesson.body],example:lesson.short};
   slides.push(
@@ -701,11 +712,18 @@ function buildExpandedLessonPages(lesson,chapters,action,sources){
     {title:"Ndaj informacionin me kujdes",context:"Duhet të dërgosh një dokument ose informacion te një person tjetër.",prompts:["Kush ka nevojë realisht për qasje?","Cila leje minimale mjafton për detyrën?","Kur duhet ta rishikosh ose ta heqësh qasjen?"]},
     {title:"Krijo një rutinë sigurie",context:"Dëshiron të kthesh një masë sigurie në zakon që mund ta kontrollosh rregullisht.",prompts:["Cilin hap të vogël do ta bësh sot?","Kur do ta rishikosh përsëri dhe si do ta kujtosh?","Cila shenjë tregon se duhet të kërkosh ndihmë?"]}
   ];
-  chapters.forEach((_,index)=>{
+  chapters.forEach((chapter,index)=>{
+    const chapterParagraphs=(chapter.paragraphs||[]).filter(Boolean);
+    pages.push({
+      title:`Kapitulli ${String(index+1).padStart(2,"0")}: ${chapter.title}`,
+      paragraphs:[...chapterParagraphs,...(chapter.example?[`Shembull praktik: ${chapter.example}`]:[])],
+      bullets:[`Pikë veprimi: ${points[index%Math.max(1,points.length)]||action}`],
+      prompts:["Cila ide e kapitullit lidhet më shumë me temën e mësimit?","Si do ta verifikoje këtë hap pa ndarë të dhëna sekrete?"]
+    });
     const activity=workbookActivities[index%workbookActivities.length];
     pages.push({
       title:`Fletë pune ${String(index+1).padStart(2,"0")}: ${activity.title}`,
-      paragraphs:[activity.context,`Lidhe rastin me mësimin “${lesson.title}” dhe përdor këtë pikë si pikënisje: ${points[index%Math.max(1,points.length)]||action}`],
+      paragraphs:[activity.context,`Lidhe rastin me mësimin “${lesson.title}” dhe kapitullin “${chapter.title}”. Përdor këtë pikë si pikënisje: ${points[index%Math.max(1,points.length)]||action}`],
       prompts:activity.prompts
     });
   });
