@@ -558,11 +558,122 @@ function buildPresentationSlides(lesson,chapters,action){
   slides.push({kicker:"PËRMBLEDHJE",title:"Mbaj mend këto pika",points:lesson.points||[],kind:"summary"});
   return slides;
 }
+function buildExpandedLessonPages(lesson,chapters,action,sources){
+  const points=lesson.points||[];
+  const firstChapter=chapters[0]||{title:lesson.title,paragraphs:[lesson.body],example:lesson.short};
+  const finalChapter=chapters[chapters.length-1]||firstChapter;
+  const pages=[
+    {title:lesson.title,paragraphs:[lesson.short,lesson.body],bullets:[`${lesson.level} · ${lesson.category}`,`Kohë e sugjeruar: ${lesson.time}`]},
+    {title:"Çfarë do të mësosh",paragraphs:["Në fund të këtij materiali, përdoruesi duhet të jetë në gjendje të shpjegojë rrezikun, të zgjedhë masa parandaluese dhe të dijë ku të kërkojë ndihmë."],bullets:points},
+    {title:"Harta e ligjëratës",paragraphs:["Ndiq kapitujt sipas rendit. Për çdo kapitull, shëno një ide të re, një shembull nga jeta e përditshme dhe një veprim që mund ta zbatosh."],bullets:chapters.map((chapter,index)=>`${String(index+1).padStart(2,"0")}. ${chapter.title}`)}
+  ];
+  chapters.forEach((chapter,index)=>pages.push({
+    title:`Kapitulli ${String(index+1).padStart(2,"0")}: ${chapter.title}`,
+    paragraphs:[...(chapter.paragraphs||[]),chapter.example?`Shembull praktik: ${chapter.example}`:""]
+  }));
+  const scenario=(chapter,label)=>({
+    title:label,
+    paragraphs:[`Situata lidhet me temën “${chapter.title}”. ${chapter.example||lesson.body}`,"Analizoje rastin pa ndarë fjalëkalime, kode verifikimi ose të dhëna personale. Qëllimi është të zgjedhësh një hap mbrojtës dhe ta verifikosh përmes një kanali të besuar."],
+    prompts:["Cila llogari, pajisje ose e dhënë duhet mbrojtur?","Cili është veprimi më i sigurt dhe si mund ta verifikosh?","Kë duhet të njoftosh nëse rasti prek një llogari pune, shkolle ose pagesë?"]
+  });
+  pages.push(
+    {title:"Harta e rrezikut",paragraphs:[`Për temën “${lesson.title}”, fillo duke identifikuar asetet që kanë vlerë: llogaritë, pajisjet, dokumentet ose të dhënat personale. Pastaj shëno çfarë mund t’i rrezikojë dhe çfarë pasoje do të kishte një incident.`],bullets:["Aseti: çfarë dëshiron të mbrosh?","Rreziku: çfarë mund të ndodhë?","Masa: cili hap e ul rrezikun?","Rikuperimi: si kthehet qasja në mënyrë të sigurt?"]},
+    scenario(firstChapter,"Studim rasti 1: vëzhgo para se të veprosh"),
+    scenario(finalChapter,"Studim rasti 2: verifiko dhe kërko ndihmë"),
+    {title:"Rrjedha e sigurt e vendimmarrjes",paragraphs:["Kur një mesazh, faqe ose kërkesë të duket e pazakontë, mos u nxito. Ndale veprimin, kontrollo burimin nga kanali zyrtar dhe zgjidh hapin me rrezikun më të ulët."],bullets:["Ndalo veprimin që po të kërkohet.","Kontrollo dërguesin, adresën dhe kontekstin.","Verifiko përmes aplikacionit ose numrit zyrtar.","Vepro vetëm pasi të jesh i sigurt; raporto dyshimet."]},
+    {title:"Listë kontrolli parandaluese",paragraphs:[`Përdore këtë listë për të rishikuar mbrojtjen tënde për “${lesson.title}”. Shëno vetëm hapat që i ke verifikuar realisht.`],bullets:points.map(point=>`☐ ${point}`)},
+    {title:"Ushtrim praktik: zbato një masë sot",paragraphs:[action||"Zgjidh një hap të vogël dhe zbatoje në një llogari ose pajisje që e administron vetë.","Mos përdor llogari të dikujt tjetër dhe mos ndaj të dhëna sekrete gjatë ushtrimit."],prompts:["Cilin hap do të zbatosh?","Çfarë prove të sigurt tregon se cilësimi u ruajt?","Çfarë mbetet për t’u kontrolluar më vonë?"]},
+    {title:"Plani i reagimit ndaj incidentit",paragraphs:["Nëse dyshon se ndodhi incident, ruaj qetësinë dhe shmang veprimet që mund të përhapin dëmin. Përdor faqen ose aplikacionin zyrtar dhe kërko mbështetje nga institucioni përkatës."],bullets:["Ndalo ndarjen e të dhënave dhe mos iu përgjigj kërkesave të dyshimta.","Siguro llogarinë e prekur nga faqja zyrtare; ndrysho kredencialet kur duhet.","Mbyll sesionet e panjohura dhe aktivizo verifikimin shtesë nëse ofrohet.","Ruaj mesazhin si provë dhe njofto IT-në, bankën ose platformën përmes kontaktit zyrtar."]},
+    {title:"Gabime të zakonshme dhe si t’i shmangësh",paragraphs:["Një shenjë e vetme nuk mjafton për të vendosur nëse një kërkesë është e sigurt. Vlerëso burimin, urgjencën, të dhënat që kërkohen dhe nëse mund ta konfirmosh përmes një kanali tjetër."],bullets:["Mos e ngatërro logon ose emrin e njohur me verifikim të identitetit.","Mos e ndaj kodin njëpërdorimësh, edhe kur kërkesa duket urgjente.","Mos e anashkalo paralajmërimin e shfletuesit ose të aplikacionit.","Mos u mbështet vetëm te një kopje rezervë, metodë rikuperimi ose pajisje."]},
+    {title:"Vendosja e përparësive",paragraphs:["Kur koha është e kufizuar, fillo nga llogaria ose pajisja që mund të shkaktojë dëmin më të madh. Email-i kryesor, llogaritë financiare dhe qasja në dokumente të rëndësishme zakonisht kërkojnë vëmendje të hershme."],prompts:["Cilat janë tri llogaritë ose pajisjet më të rëndësishme për këtë temë?","Cila masë ka ndikimin më të madh me përpjekjen më të vogël?","Cilin hap duhet ta shtysh derisa të kesh ndihmë nga administratori?"]},
+    {title:"Kontrollo njohuritë",paragraphs:["Për secilën pyetje, zgjidh pikën nga mësimi që mbështet vendimin më të sigurt."],prompts:points.slice(0,5).map((point,index)=>`Pyetja ${index+1}: Cila masë nga mësimi të ndihmon më shumë në këtë rast? Përgjigjja jote: ____________________`)},
+    {title:"Përgjigjet dhe arsyetimi",paragraphs:["Përgjigjet e mëposhtme përmbledhin udhëzimet e mësimit. Në situata reale, ndiq gjithmonë udhëzimet zyrtare të shërbimit ose organizatës."],bullets:points.slice(0,5).map((point,index)=>`Pyetja ${index+1}: ${point}`)},
+    {title:"Fjalët kyçe të mësimit",paragraphs:chapters.slice(0,6).map(chapter=>`${chapter.title}: ${(chapter.paragraphs||[])[0]||lesson.body}`)},
+    {title:"Pyetje për diskutim",paragraphs:["Përdori këto pyetje për diskutim në klasë, familje ose grup pune. Mos përfshi emra, kode apo hollësi që mund të ekspozojnë një llogari reale."],prompts:["Cili zakon i vogël do ta ulte rrezikun më shumë?","Si do ta verifikoje një kërkesë urgjente pa përdorur lidhjen e saj?","Çfarë informacioni duhet të ruhet si provë pas incidentit?","Kujt mund t’i kërkosh ndihmë dhe cili është kanali zyrtar?"]},
+    {title:"Plan praktik 7-ditor",paragraphs:["Zgjidh një hap të realizueshëm në ditë. Nëse nuk mund ta zbatosh një hap, shëno çfarë ndihme ose informacioni të mungon."],bullets:Array.from({length:7},(_,index)=>`Dita ${index+1}: ${points[index%Math.max(1,points.length)]||action}`)},
+    {title:"Plan personal 30-ditor",paragraphs:["Përparimi i qëndrueshëm vjen nga rishikimi periodik, jo nga ndryshimi i shumë cilësimeve pa plan. Zgjidh katër pika kontrolli dhe ruaj vetëm shënime që nuk përmbajnë të dhëna sekrete."],bullets:["Java 1: rishiko masat bazë të mësimit.","Java 2: kontrollo cilësimet dhe mënyrat e rikuperimit.","Java 3: provo një ushtrim ose rikthim të sigurt.","Java 4: hiq qasjet e panevojshme dhe përditëso planin."]},
+    {title:"Mini-projekt: mësoje dikë tjetër",paragraphs:[`Përgatit një fletë këshillash me titull “Si të veprojmë më sigurt me ${lesson.title.toLocaleLowerCase("sq")}”. Përdor fjalët e tua dhe mbështetu në burimet e listuara në fund.`],bullets:["Shpjego rrezikun me një shembull jo real.","Përfshi tri masa parandaluese nga mësimi.","Shto një hap reagimi dhe një kanal zyrtar ndihme.","Kontrollo që fleta të mos përmbajë fjalëkalime ose të dhëna personale."]},
+    {title:"Burime dhe lexim i mëtejshëm",paragraphs:["Krahaso përmbledhjen me udhëzimet origjinale. Burimet më poshtë janë marrë nga katalogu i këtij mësimi."],sources}
+  );
+  return pages;
+}
+function escapeLessonDocumentText(value){
+  return String(value??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
+}
+function renderExpandedLessonPage(page,index,total){
+  const paragraphs=(page.paragraphs||[]).filter(Boolean).map(text=>`<p>${escapeLessonDocumentText(text)}</p>`).join("");
+  const bullets=page.bullets?.length?`<ul>${page.bullets.map(item=>`<li>${escapeLessonDocumentText(item)}</li>`).join("")}</ul>`:"";
+  const prompts=page.prompts?.length?`<ol class="expanded-prompts">${page.prompts.map(item=>`<li>${escapeLessonDocumentText(item)}</li>`).join("")}</ol>`:"";
+  const sources=page.sources?.length?`<ul class="expanded-sources">${page.sources.map(source=>`<li>${/^https:\/\//i.test(source.url||"")?`<a href="${escapeLessonDocumentText(source.url)}" target="_blank" rel="noopener noreferrer">${escapeLessonDocumentText(source.name)} — ${escapeLessonDocumentText(source.url)}</a>`:`${escapeLessonDocumentText(source.name)} — ${escapeLessonDocumentText(source.url)}`}</li>`).join("")}</ul>`:"";
+  return `<article class="expanded-page"><span class="expanded-page-number">FAQE ${String(index+1).padStart(2,"0")} / ${total}</span><h4>${escapeLessonDocumentText(page.title)}</h4>${paragraphs}${bullets}${prompts}${sources}</article>`;
+}
+function lessonFileSlug(title){
+  return title.toLocaleLowerCase("sq").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"mesim";
+}
+function lessonWorkbookHtml(lesson,pages){
+  return `<!doctype html><html lang="sq"><head><meta charset="utf-8"><title>${escapeLessonDocumentText(lesson.title)}</title><style>
+    @page{size:A4;margin:18mm 17mm}*{box-sizing:border-box}body{margin:0;color:#26382f;font:12pt/1.65 Arial,sans-serif}.workbook{max-width:780px;margin:0 auto}.expanded-page{min-height:255mm;padding:2mm 0 8mm;break-after:page;page-break-after:always;break-inside:avoid}.expanded-page:last-child{break-after:auto;page-break-after:auto}.expanded-page-number{color:#8e765d;font-size:8pt;font-weight:bold;letter-spacing:1.2px}.expanded-page h4{margin:7mm 0 6mm;color:#1f483d;font-size:22pt;line-height:1.2}.expanded-page p{margin:0 0 4mm}.expanded-page ul,.expanded-page ol{padding-left:8mm}.expanded-page li{margin:0 0 3mm}.expanded-sources a{color:#286b5b;overflow-wrap:anywhere}.pdf-note{margin:0 0 8mm;color:#68756b;font-size:9pt}@media screen{body{padding:24px;background:#eef2ec}.expanded-page{margin:0 auto 20px;padding:24px;min-height:0;border:1px solid #dfe7dc;border-radius:12px;background:white;box-shadow:0 8px 20px #0000000a}.pdf-note{position:sticky;top:0;padding:10px;background:#f8f6ea}}@media print{.pdf-note{display:none}}
+    </style></head><body><main class="workbook"><p class="pdf-note">Në dritaren e printimit zgjidh “Save as PDF” / “Ruaj si PDF” për ta shkarkuar dokumentin.</p>${pages.map((page,index)=>renderExpandedLessonPage(page,index,pages.length)).join("")}</main></body></html>`;
+}
+function crc32(bytes){
+  let crc=0xffffffff;
+  for(const byte of bytes){crc^=byte;for(let bit=0;bit<8;bit++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+  return (crc^0xffffffff)>>>0;
+}
+function makeStoredZip(files){
+  const encoder=new TextEncoder(),localChunks=[],centralChunks=[];
+  let localOffset=0,centralSize=0;
+  for(const [name,content] of files){
+    const nameBytes=encoder.encode(name),data=encoder.encode(content),checksum=crc32(data);
+    const localHeader=new Uint8Array(30+nameBytes.length),localView=new DataView(localHeader.buffer);
+    localView.setUint32(0,0x04034b50,true);localView.setUint16(4,20,true);localView.setUint16(6,0x0800,true);localView.setUint16(8,0,true);
+    localView.setUint32(14,checksum,true);localView.setUint32(18,data.length,true);localView.setUint32(22,data.length,true);localView.setUint16(26,nameBytes.length,true);
+    localHeader.set(nameBytes,30);localChunks.push(localHeader,data);localOffset+=localHeader.length+data.length;
+    const centralHeader=new Uint8Array(46+nameBytes.length),centralView=new DataView(centralHeader.buffer);
+    centralView.setUint32(0,0x02014b50,true);centralView.setUint16(4,20,true);centralView.setUint16(6,20,true);centralView.setUint16(8,0x0800,true);
+    centralView.setUint32(16,checksum,true);centralView.setUint32(20,data.length,true);centralView.setUint32(24,data.length,true);centralView.setUint16(28,nameBytes.length,true);
+    centralView.setUint32(42,localOffset-localHeader.length-data.length,true);centralHeader.set(nameBytes,46);centralChunks.push(centralHeader);centralSize+=centralHeader.length;
+  }
+  const end=new Uint8Array(22),endView=new DataView(end.buffer);
+  endView.setUint32(0,0x06054b50,true);endView.setUint16(8,files.length,true);endView.setUint16(10,files.length,true);endView.setUint32(12,centralSize,true);endView.setUint32(16,localOffset,true);
+  return new Blob([...localChunks,...centralChunks,end],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+}
+function lessonDocxBlob(pages){
+  const xml=escapeLessonDocumentText;
+  const paragraph=(text,style="Normal")=>`<w:p><w:pPr><w:pStyle w:val="${style}"/></w:pPr><w:r><w:t xml:space="preserve">${xml(text)}</w:t></w:r></w:p>`;
+  const body=[];
+  pages.forEach((page,index)=>{
+    if(index)body.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');
+    body.push(paragraph(`FAQE ${String(index+1).padStart(2,"0")} / ${pages.length}`,"Subtitle"),paragraph(page.title,index===0?"Title":"Heading1"));
+    (page.paragraphs||[]).filter(Boolean).forEach(text=>body.push(paragraph(text)));
+    (page.bullets||[]).forEach(text=>body.push(paragraph(`• ${text}`,"ListParagraph")));
+    (page.prompts||[]).forEach(text=>body.push(paragraph(`□ ${text}`,"ListParagraph")));
+    (page.sources||[]).forEach(source=>body.push(paragraph(`${source.name} — ${source.url}`,"ListParagraph")));
+  });
+  const document=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body.join("")}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1020" w:right="960" w:bottom="1020" w:left="960" w:header="480" w:footer="480" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const contentTypes='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>';
+  const rootRels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+  const documentRels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+  const styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/><w:sz w:val="22"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="140" w:line="300" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style><w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:rPr><w:b/><w:sz w:val="36"/><w:color w:val="24594B"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:pPr><w:keepNext/></w:pPr><w:rPr><w:b/><w:sz w:val="30"/><w:color w:val="24594B"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Subtitle"><w:name w:val="Subtitle"/><w:rPr><w:sz w:val="16"/><w:color w:val="9B704E"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="ListParagraph"><w:name w:val="List Paragraph"/><w:basedOn w:val="Normal"/><w:pPr><w:ind w:left="360"/></w:pPr></w:style></w:styles>';
+  return makeStoredZip([["[Content_Types].xml",contentTypes],["_rels/.rels",rootRels],["word/document.xml",document],["word/_rels/document.xml.rels",documentRels],["word/styles.xml",styles]]);
+}
+function downloadLessonPdf(lesson,pages,status){
+  const printWindow=window.open("","_blank");
+  if(!printWindow){status.textContent="Lejo hapjen e dritares së re për të ruajtur PDF-në.";return}
+  printWindow.document.open();
+  printWindow.document.write(lessonWorkbookHtml(lesson,pages));
+  printWindow.document.close();
+  printWindow.document.title=`Mësimi - ${lesson.title}`;
+  printWindow.focus();
+  printWindow.print();
+  status.textContent="Në dritaren e printimit zgjidh “Ruaj si PDF”.";
+}
 function openLesson(id){
   const lesson=lessons.find(item=>item.id===id);if(!lesson)return;
   const reading=lessonReading[id]||{action:lesson.action||lessonAdvancedReading[id]?.action||"Zgjidh një hap të vogël dhe zbatoje sot."};
   const chapters=getLessonChapters(lesson);
   const sources=lesson.sources||lessonSources[id]||[];
+  const workbookPages=buildExpandedLessonPages(lesson,chapters,reading.action,sources);
   const detail=document.getElementById("lesson-detail");detail.classList.remove("hidden");
   detail.innerHTML=`<div class="lesson-reader-progress" role="progressbar" aria-label="Përparimi i leximit" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="reading-progress-bar"></span></div>
     <div class="lesson-detail-top"><span class="section-kicker">MODULI ${String(id).padStart(2,"0")} · ${lesson.category.toUpperCase()}</span><button class="detail-close" type="button" aria-label="Mbyll mësimin">Mbyll <span aria-hidden="true">×</span></button></div>
@@ -578,7 +689,17 @@ function openLesson(id){
     <section class="reader-action"><span class="section-kicker">PROVO TA ZBATOSH</span><h3>Një hap i vogël për sot</h3><p>${reading.action}</p></section>
     <section id="lesson-${id}-summary" class="reader-summary"><span class="section-kicker">PËRMBLEDHJE</span><h3>Mbaj mend këto pika</h3><ul>${lesson.points.map(point=>`<li>${point}</li>`).join("")}</ul></section>
     <section class="reader-sources" id="lesson-${id}-sources"><span class="section-kicker">BURIME TË VERIFIKUESHME</span><h3>Lexim i mëtejshëm nga burime zyrtare</h3><p>Materiali mësimor është përmbledhur në shqip nga udhëzimet e mëposhtme. Përkthimi automatik mund të mos jetë i saktë në çdo hollësi; lidhja origjinale mbetet e disponueshme për verifikim.</p><ul>${sources.map(source=>`<li><a href="${source.url}" target="_blank" rel="noopener noreferrer">${source.name}<span aria-hidden="true"> ↗</span></a><a class="translated-source-link" href="${translatedSourceUrl(source.url)}" target="_blank" rel="noopener noreferrer" aria-label="Lexo në shqip me përkthim automatik: ${source.name}">Lexo në shqip ↗</a></li>`).join("")}</ul><small>Burimet i përkasin institucioneve publike ose standardeve teknike; përkthimi automatik ofrohet nga Google Translate.</small></section>
+    <details class="expanded-learning"><summary>Material i zgjeruar · ${workbookPages.length} faqe</summary><p class="expanded-learning-intro">Udhëzuesi përmbledh kapitujt, ushtrimet, skenarët praktikë, pyetjet e reflektimit dhe planin e zbatimit.</p><div class="expanded-pages">${workbookPages.map((page,index)=>renderExpandedLessonPage(page,index,workbookPages.length)).join("")}</div></details>
+    <div class="lesson-downloads"><span class="section-kicker">SHKARKO MËSIMIN E PLOTË</span><div class="lesson-download-buttons"><button class="secondary-btn" id="download-lesson-pdf" type="button">Shkarko PDF</button><button class="secondary-btn" id="download-lesson-docx" type="button">Shkarko Word</button></div><p class="lesson-download-status" role="status" aria-live="polite">Dokumenti përfshin ${workbookPages.length} faqe me ligjëratën dhe ushtrimet.</p></div>
     <div class="lesson-detail-actions"><button class="secondary-btn" id="toggle-favorite" type="button">${favorites.includes(id)?"★ Ruajtur te të preferuarat":"☆ Ruaje te të preferuarat"}</button><button class="primary-btn" id="mark-complete">${completed.includes(id)?"Mësimi u përfundua ✓":"E lexova, shënoje si të përfunduar"}</button></div></div></div>`;
+  const downloadStatus=detail.querySelector(".lesson-download-status");
+  detail.querySelector("#download-lesson-pdf").addEventListener("click",()=>downloadLessonPdf(lesson,workbookPages,downloadStatus));
+  detail.querySelector("#download-lesson-docx").addEventListener("click",()=>{
+    const blob=lessonDocxBlob(workbookPages),url=URL.createObjectURL(blob),link=document.createElement("a");
+    link.href=url;link.download=`mesimi-${lessonFileSlug(lesson.title)}.docx`;link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    downloadStatus.textContent="Dokumenti Word u shkarkua.";
+  });
   const presentationSlides=buildPresentationSlides(lesson,chapters,reading.action);
   let presentationIndex=0;
   const stage=detail.querySelector("#presentation-stage");
