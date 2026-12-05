@@ -937,6 +937,15 @@ function openLesson(id){
     if(Math.abs(distance)<55)return;
     movePresentation(distance<0?1:-1);
   },{passive:true});
+  let wheelLocked=false;
+  presentation.addEventListener("wheel",event=>{
+    if(Math.abs(event.deltaY)<25)return;
+    event.preventDefault();
+    if(wheelLocked)return;
+    wheelLocked=true;
+    movePresentation(event.deltaY>0?1:-1);
+    window.setTimeout(()=>{wheelLocked=false},550);
+  },{passive:false});
   detail.addEventListener("keydown",event=>{
     if(event.target.closest("button,a,input,textarea,select"))return;
     if(event.key==="ArrowLeft")movePresentation(-1);
