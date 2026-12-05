@@ -1172,6 +1172,24 @@ body.presentation-open{overflow:hidden}
   .authenticated .nav-link[data-view="assistant"]{
     display:flex;
   }
+  #assistant .chat-panel{
+    height:calc(100dvh - 260px);
+    min-height:480px;
+    max-height:620px;
+  }
+  #assistant .chat-messages{
+    min-height:180px;
+  }
+  #assistant .chat-suggestions{
+    min-height:0;
+  }
+  #assistant .chat-input{
+    width:100%;
+  }
+  #assistant .chat-input input{
+    width:100%;
+    max-width:100%;
+  }
   #assistant .suggestions button:nth-child(n):before{
     display:none!important;
     content:none!important;
@@ -1820,5 +1838,55 @@ body.presentation-open{overflow:hidden}
   }
   .stat-card{
     min-height:104px;
+  }
+}
+
+@media(max-width:780px){
+  #assistant .chat-panel{
+    height:calc(100dvh - 210px);
+    min-height:500px;
+    max-height:none;
+  }
+  #assistant .chat-messages{
+    height:auto;
+    min-height:180px;
+  }
+  #assistant .chat-suggestions{
+    max-height:none;
+  }
+  #assistant .chat-input{
+    position:relative;
+    bottom:auto;
+  }
+  #assistant .chat-input input{
+    width:100% !important;
+    min-width:0 !important;
+    max-width:none !important;
+  }
+  #assistant .chat-input .primary-btn{
+    flex:none;
+  }
+}
+
+@media(max-width:360px){
+  #assistant .chat-panel{
+    height:calc(100dvh - 190px);
+    min-height:470px;
+  }
+}
+
+@media(max-width:780px){
+  #assistant .chat-input{
+    grid-template-columns:minmax(0,1fr) 82px!important;
+  }
+  #assistant .chat-input input{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    flex:1 1 auto!important;
+    justify-self:stretch!important;
+  }
+  #assistant .chat-input .primary-btn{
+    width:82px!important;
   }
 }
