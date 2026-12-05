@@ -1065,7 +1065,10 @@ function sendQuestion(question){
   window.setTimeout(()=>{typing.remove();addMessage(assistantReply(text),"assistant")},350);
 }
 document.getElementById("chat-form").addEventListener("submit",event=>{event.preventDefault();const input=document.getElementById("chat-input");sendQuestion(input.value);input.value="";input.focus()});
-document.querySelectorAll("[data-prompt]").forEach(button=>button.addEventListener("click",()=>sendQuestion(button.dataset.prompt)));
+document.querySelectorAll("[data-prompt]").forEach(button=>button.addEventListener("click",()=>{
+  sendQuestion(button.dataset.prompt);
+  document.getElementById("chat-input").blur();
+}));
 document.getElementById("clear-chat").addEventListener("click",()=>{chatHistory=[];try{localStorage.removeItem(progressPrefix()+"chat")}catch{}renderChatHistory()});
 
 let authMode="login";
