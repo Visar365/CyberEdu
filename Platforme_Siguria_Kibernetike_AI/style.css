@@ -359,7 +359,8 @@ body.dark-mode .authenticated .sidebar{background:rgba(30,42,34,.96);border-colo
   .topbar{
     position:relative;
     display:grid;
-    grid-template-columns:160px minmax(0,1fr) auto;
+    grid-template-columns:160px auto;
+    justify-content:space-between;
   }
   .mobile-brand{
     position:relative;
@@ -388,11 +389,7 @@ body.dark-mode .authenticated .sidebar{background:rgba(30,42,34,.96);border-colo
     letter-spacing:-.4px;
   }
   .topbar-title{
-    grid-column:2;
-    align-self:center;
-    min-width:0;
-    opacity:1;
-    pointer-events:auto;
+    display:none;
   }
   .topbar-title .eyebrow{
     display:none;
@@ -429,7 +426,7 @@ body.dark-mode .authenticated .sidebar{background:rgba(30,42,34,.96);border-colo
     font-weight:800;
   }
   .profile{
-    grid-column:3;
+    grid-column:2;
     align-items:center;
     justify-content:flex-end;
   }
@@ -485,7 +482,7 @@ body.dark-mode .authenticated .sidebar{background:rgba(30,42,34,.96);border-colo
 
 @media(max-width:420px){
   .topbar{
-    grid-template-columns:118px minmax(0,1fr) auto;
+    grid-template-columns:118px auto;
   }
   .topbar-title h1{
     display:none;
