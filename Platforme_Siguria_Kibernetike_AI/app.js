@@ -597,35 +597,6 @@ async function hydrateCloudProgress(){
 }
 function renderActivity(){const list=document.getElementById("activity-list"),entries=[...activityLog];const logged=new Set(entries.map(item=>item.text));completed.map(id=>lessons.find(lesson=>lesson.id===id)).filter(Boolean).forEach(lesson=>{const label=`Përfundove mësimin: ${lesson.title}`;if(!logged.has(label))entries.push({text:label,at:""})});document.getElementById("activity-summary").textContent=`Ke përfunduar ${completed.length} nga ${lessons.length} mësime, ke fituar ${totalScore} pikë kuizi dhe ke ${entries.length} aktivitete të regjistruara.`;list.replaceChildren();if(!entries.length){const empty=document.createElement("p");empty.className="activity-empty";empty.textContent="Ende nuk ka aktivitete. Përfundo një mësim ose kuiz për ta nisur historikun.";list.append(empty);return}entries.slice(0,30).forEach(item=>{const row=document.createElement("article");row.className="activity-entry";const icon=document.createElement("span");icon.className="activity-entry-icon";icon.textContent="✓";const copy=document.createElement("div"),title=document.createElement("b"),date=document.createElement("small");title.textContent=item.text;date.textContent=item.at?new Date(item.at).toLocaleString("sq-AL"):"Përparim i ruajtur";copy.append(title,date);row.append(icon,copy);list.append(row)})}const activityModal=document.getElementById("activity-modal");document.getElementById("activity-button").onclick=()=>{renderActivity();activityModal.classList.remove("hidden");document.getElementById("activity-close").focus()};function closeActivity(){activityModal.classList.add("hidden");document.getElementById("activity-button").focus()}document.getElementById("activity-close").onclick=closeActivity;activityModal.addEventListener("click",event=>{if(event.target===activityModal)closeActivity()});document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!activityModal.classList.contains("hidden"))closeActivity()});
 
-const phonePreviewModal=document.getElementById("phone-preview-modal");
-const phonePreviewFrame=document.getElementById("phone-preview-frame");
-const phoneDevice=document.getElementById("phone-device");
-const phonePreviewButton=document.getElementById("phone-preview-button");
-if(phonePreviewButton){
-  phonePreviewButton.addEventListener("click",()=>{
-    phonePreviewModal.classList.remove("hidden");
-    phonePreviewFrame.src="./index.html";
-    document.getElementById("phone-preview-close").focus();
-  });
-}
-function closePhonePreview(){
-  phonePreviewModal.classList.add("hidden");
-  phonePreviewButton?.focus();
-}
-document.getElementById("phone-preview-close").addEventListener("click",closePhonePreview);
-phonePreviewModal.addEventListener("click",event=>{if(event.target===phonePreviewModal)closePhonePreview()});
-document.addEventListener("keydown",event=>{
-  if(event.key==="Escape"&&!phonePreviewModal.classList.contains("hidden"))closePhonePreview();
-});
-document.querySelectorAll("[data-phone-width]").forEach(button=>{
-  button.addEventListener("click",()=>{
-    const width=button.dataset.phoneWidth;
-    phoneDevice.dataset.width=width;
-    phoneDevice.style.width=`${width}px`;
-    document.querySelectorAll("[data-phone-width]").forEach(item=>item.classList.toggle("active",item===button));
-  });
-});
-
 function updateDashboard(){
   const nextLesson=lessons.find(lesson=>!completed.includes(lesson.id));
   const continueLabel=document.getElementById("continue-label");
