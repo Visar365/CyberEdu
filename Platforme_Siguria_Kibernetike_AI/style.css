@@ -666,6 +666,349 @@ footer{font-size:12px}
   .reader-chapter>p,.reader-introduction p,.reader-action>p{font-size:15px}
   .expanded-page{padding:16px}
 }
+
+/* Final usability polish: clearer focus, larger targets, and calmer spacing */
+button,
+a,
+input,
+select,
+textarea{
+  -webkit-tap-highlight-color:transparent;
+}
+button,
+.nav-link,
+.lesson-card,
+.safety-card,
+.theme-toggle,
+.chatbot-shortcut,
+.logout-btn,
+.text-btn,
+.answer-btn,
+.lab-choice,
+.incident-actions button,
+.check-options button,
+.suggestions button{
+  touch-action:manipulation;
+}
+:focus-visible{
+  outline-width:3px;
+  outline-offset:3px;
+}
+.nav-link,
+.lesson-card,
+.safety-card,
+.stat-card,
+.primary-btn,
+.secondary-btn,
+.theme-toggle,
+.chatbot-shortcut,
+.logout-btn,
+.answer-btn,
+.lab-choice,
+.check-options button,
+.incident-actions button{
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease,background .16s ease;
+}
+.nav-link:active,
+.lesson-card:active,
+.safety-card:active,
+.primary-btn:active,
+.secondary-btn:active,
+.theme-toggle:active,
+.chatbot-shortcut:active,
+.logout-btn:active,
+.answer-btn:active,
+.lab-choice:active,
+.check-options button:active,
+.incident-actions button:active{
+  transform:scale(.985);
+}
+.lesson-card,
+.safety-card,
+.stat-card,
+.panel,
+.activity-dialog,
+.auth-panel{
+  box-shadow:0 8px 24px rgba(39,82,66,.055);
+}
+.lesson-card,
+.safety-card{
+  scroll-margin-top:100px;
+}
+.lesson-card:focus,
+.lesson-card:focus-within,
+.safety-card:focus,
+.safety-card:focus-within{
+  border-color:#91b6a7;
+}
+.lesson-tools,
+.chat-header,
+.lab-case-head,
+.activity-dialog-head,
+.report-head,
+.achievement-heading,
+.section-heading{
+  gap:12px;
+}
+.lesson-search input,
+.lesson-filter,
+.saved-lessons-toggle,
+.chat-input input,
+.auth-form input,
+.lesson-agent-dialog textarea{
+  border-radius:12px;
+}
+.lesson-filter,
+.saved-lessons-toggle,
+.lesson-search input{
+  min-height:48px;
+}
+.lesson-filter,
+.saved-lessons-toggle{
+  font-weight:700;
+}
+.tag{
+  white-space:nowrap;
+}
+.chat-messages{
+  scrollbar-gutter:stable;
+}
+.suggestions{
+  scrollbar-width:thin;
+}
+.activity-dialog,
+.auth-panel-wrap,
+.lesson-detail,
+.chat-messages,
+.lab-case,
+.quiz-panel{
+  overscroll-behavior:contain;
+}
+
+@media(min-width:781px){
+  .sidebar nav{
+    gap:7px;
+  }
+  .nav-link{
+    min-height:52px;
+  }
+  .theme-toggle,
+  .chatbot-shortcut,
+  .logout-btn,
+  .avatar{
+    min-width:40px;
+  }
+  .topbar{
+    padding-bottom:14px;
+  }
+  .lesson-card,
+  .safety-card{
+    min-height:210px;
+  }
+  .lesson-grid,
+  .safety-grid{
+    gap:16px;
+  }
+  .primary-btn,
+  .secondary-btn,
+  .text-btn,
+  .answer-btn,
+  .lab-choice,
+  .check-options button,
+  .incident-actions button{
+    min-height:48px;
+  }
+  .chat-messages{
+    height:360px;
+  }
+  .auth-panel{
+    border-radius:20px;
+  }
+}
+
+@media(max-width:780px){
+  html{
+    -webkit-text-size-adjust:100%;
+  }
+  body{
+    line-height:1.55;
+  }
+  body.authenticated{
+    padding-bottom:calc(82px + env(safe-area-inset-bottom));
+  }
+  .authenticated .sidebar{
+    padding:7px 6px calc(7px + env(safe-area-inset-bottom));
+  }
+  .authenticated .sidebar nav{
+    grid-template-columns:repeat(6,minmax(0,1fr));
+  }
+  .authenticated .nav-link{
+    min-height:62px;
+    gap:3px;
+  }
+  .authenticated .nav-link span:nth-child(2){
+    font-size:8.5px;
+  }
+  .topbar{
+    min-height:58px;
+  }
+  .topbar-title h1{
+    max-width:100%;
+  }
+  .profile{
+    min-width:max-content;
+  }
+  .profile #activity-button,
+  .profile #theme-toggle,
+  .profile #chatbot-shortcut,
+  .profile #logout-button{
+    border-radius:12px;
+  }
+  .main{
+    max-width:100%;
+  }
+  .welcome{
+    min-height:315px;
+  }
+  .welcome-copy{
+    width:100%;
+  }
+  .welcome .primary-btn{
+    width:100%;
+  }
+  .stats-grid{
+    align-items:stretch;
+  }
+  .stat-card{
+    min-height:100px;
+  }
+  .section-heading,
+  .report-head,
+  .achievement-heading,
+  .progress-head,
+  .lab-case-head,
+  .chat-header,
+  .activity-dialog-head{
+    min-width:0;
+  }
+  .lesson-grid,
+  .all-lessons,
+  .safety-grid{
+    grid-template-columns:1fr;
+  }
+  .lesson-card,
+  .safety-card{
+    min-height:0;
+  }
+  .lesson-card h3,
+  .safety-card h3,
+  .tip-panel h3,
+  .progress-head h3,
+  .self-check-copy h2,
+  .report-head h2,
+  .incident-panel h2{
+    text-wrap:balance;
+  }
+  .lesson-meta,
+  .lesson-card p,
+  .safety-card p,
+  .report-metrics span,
+  .incident-guidance,
+  .security-score>small{
+    line-height:1.55;
+  }
+  .lesson-tools,
+  .report-metrics,
+  .incident-actions,
+  .chat-input,
+  .suggestions,
+  .lab-choices,
+  .check-options,
+  .answers{
+    width:100%;
+  }
+  .lesson-tools{
+    border-radius:14px;
+  }
+  .lesson-search,
+  .lesson-filter,
+  .saved-lessons-toggle{
+    min-height:48px;
+  }
+  .lesson-search input,
+  .lesson-filter,
+  .saved-lessons-toggle,
+  .chat-input input,
+  .auth-form input{
+    font-size:16px;
+  }
+  .lesson-detail,
+  .reader-layout,
+  .expanded-page,
+  .panel{
+    min-width:0;
+  }
+  .chat-layout{
+    min-width:0;
+  }
+  .chat-messages{
+    height:55vh;
+  }
+  .chat-input{
+    position:sticky;
+    bottom:calc(74px + env(safe-area-inset-bottom));
+  }
+  .lab-layout,
+  .lab-case,
+  .lab-score,
+  .quiz-panel,
+  .chat-panel,
+  .assistant-note{
+    min-width:0;
+  }
+  .lab-case-head{
+    flex-wrap:wrap;
+  }
+  .lab-risk{
+    margin-left:55px;
+  }
+  .lab-score{
+    grid-template-columns:92px minmax(0,1fr);
+  }
+  .answer-btn,
+  .lab-choice,
+  .check-options button,
+  .incident-actions button,
+  .suggestions button,
+  .primary-btn,
+  .secondary-btn,
+  .auth-submit{
+    min-height:48px;
+  }
+  .activity-dialog{
+    max-height:86vh;
+  }
+  .activity-entry{
+    align-items:center;
+  }
+  .auth-panel-wrap{
+    justify-content:start;
+  }
+  .auth-mobile-brand{
+    margin-bottom:24px;
+  }
+  .auth-tabs,
+  .auth-form,
+  .auth-heading{
+    width:100%;
+  }
+  .password-field{
+    min-height:48px;
+  }
+  footer{
+    margin-bottom:4px;
+  }
+}
 :root{--pastel-blue:#e9f2fc;--pastel-mint:#e8f4ee;--pastel-peach:#fbf0e5;--pastel-lilac:#f1ecf8;--pastel-rose:#f9ecef;--pastel-aqua:#e8f4f4;--pastel-lemon:#f8f3e5}
 .stat-card:nth-child(3n+1){background:linear-gradient(145deg,#fff,#edf4fc)}.stat-card:nth-child(3n+2){background:linear-gradient(145deg,#fff,#eaf5ef)}.stat-card:nth-child(3n){background:linear-gradient(145deg,#fff,#fbf1e5)}
 .lesson-card,.safety-card{--card-tint:#eff5fb;--card-accent:#a8c7e6;--icon-tint:#e1edf9;--icon-ink:#537597;position:relative;overflow:hidden;border-color:#e0e8ed;background:linear-gradient(145deg,#fff,var(--card-tint));}
