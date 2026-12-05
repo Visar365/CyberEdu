@@ -357,22 +357,41 @@ body.dark-mode .authenticated .sidebar{background:rgba(30,42,34,.96);border-colo
 
 @media(max-width:780px){
   .topbar{
+    position:relative;
     display:grid;
-    grid-template-columns:40px minmax(0,1fr) auto;
+    grid-template-columns:minmax(0,1fr) auto;
   }
   .mobile-brand{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
     display:flex;
     align-items:center;
+    justify-content:center;
+    gap:7px;
+    min-height:44px;
+    z-index:2;
+    pointer-events:none;
   }
   .mobile-brand .brand-mark{
-    width:36px;
-    height:36px;
+    width:40px;
+    height:40px;
+    border:2px solid rgba(255,255,255,.82);
+    border-radius:13px 13px 13px 5px;
+    font-size:21px;
+    box-shadow:0 7px 18px rgba(52,125,112,.23);
   }
   .mobile-brand b{
-    display:none;
+    display:block;
+    max-width:130px;
+    font:800 17px/1 var(--display);
+    letter-spacing:-.4px;
   }
   .topbar-title{
+    grid-column:1;
     min-width:0;
+    opacity:0;
+    pointer-events:none;
   }
   .topbar-title .eyebrow{
     display:none;
@@ -391,11 +410,26 @@ body.dark-mode .authenticated .sidebar{background:rgba(30,42,34,.96);border-colo
   .authenticated .nav-link{
     min-height:62px;
   }
+  .authenticated .nav-link .nav-icon{
+    width:34px;
+    height:34px;
+    display:grid;
+    place-items:center;
+    border-radius:11px;
+    font-size:21px;
+  }
+  .authenticated .nav-link.active .nav-icon{
+    background:rgba(52,125,112,.12);
+    box-shadow:0 4px 10px rgba(52,125,112,.08);
+  }
   .authenticated .nav-link span:nth-child(2){
-    font-size:8px;
+    font-size:8.5px;
+    font-weight:800;
   }
   .profile{
+    grid-column:2;
     align-items:center;
+    justify-content:flex-end;
   }
   .profile-copy,
   .profile .avatar{
@@ -449,10 +483,36 @@ body.dark-mode .authenticated .sidebar{background:rgba(30,42,34,.96);border-colo
 
 @media(max-width:420px){
   .topbar{
-    grid-template-columns:36px minmax(0,1fr) auto;
+    grid-template-columns:minmax(0,1fr) auto;
   }
   .topbar-title h1{
     font-size:16px;
+  }
+  .mobile-brand{
+    gap:5px;
+  }
+  .mobile-brand .brand-mark{
+    width:38px;
+    height:38px;
+  }
+  .mobile-brand b{
+    font-size:15px;
+  }
+  .authenticated .nav-link .nav-icon{
+    width:34px;
+    height:34px;
+    display:grid;
+    place-items:center;
+    border-radius:11px;
+    font-size:21px;
+  }
+  .authenticated .nav-link.active .nav-icon{
+    background:rgba(52,125,112,.12);
+    box-shadow:0 4px 10px rgba(52,125,112,.08);
+  }
+  .authenticated .nav-link span:nth-child(2){
+    font-size:8.5px;
+    font-weight:800;
   }
   .profile{
     gap:3px;
