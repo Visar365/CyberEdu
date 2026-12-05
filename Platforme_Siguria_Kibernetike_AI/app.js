@@ -848,7 +848,6 @@ function openLesson(id){
     <section class="reader-action"><span class="section-kicker">PROVO TA ZBATOSH</span><h3>Një hap i vogël për sot</h3><p>${reading.action}</p></section>
     <section id="lesson-${id}-summary" class="reader-summary"><span class="section-kicker">PËRMBLEDHJE</span><h3>Mbaj mend këto pika</h3><ul>${lesson.points.map(point=>`<li>${point}</li>`).join("")}</ul></section>
     <section class="reader-sources" id="lesson-${id}-sources"><span class="section-kicker">BURIME TË VERIFIKUESHME</span><h3>Lexim i mëtejshëm nga burime zyrtare</h3><p>Materiali mësimor është përmbledhur në shqip nga udhëzimet e mëposhtme. Përkthimi automatik mund të mos jetë i saktë në çdo hollësi; lidhja origjinale mbetet e disponueshme për verifikim.</p><ul>${sources.map(source=>`<li><a href="${source.url}" target="_blank" rel="noopener noreferrer">${source.name}<span aria-hidden="true"> ↗</span></a><a class="translated-source-link" href="${translatedSourceUrl(source.url)}" target="_blank" rel="noopener noreferrer" aria-label="Lexo në shqip me përkthim automatik: ${source.name}">Lexo në shqip ↗</a></li>`).join("")}</ul><small>Burimet i përkasin institucioneve publike ose standardeve teknike; përkthimi automatik ofrohet nga Google Translate.</small></section>
-    <details class="expanded-learning"><summary>Material i zgjeruar · ${workbookPages.length} faqe</summary><p class="expanded-learning-intro">Udhëzuesi përmbledh kapitujt, ushtrimet, skenarët praktikë, pyetjet e reflektimit dhe planin e zbatimit.</p><div class="expanded-pages">${workbookPages.map((page,index)=>renderExpandedLessonPage(page,index,workbookPages.length)).join("")}</div></details>
     <div class="lesson-downloads"><span class="section-kicker">SHKARKO MËSIMIN E PLOTË</span><div class="lesson-download-buttons"><button class="secondary-btn" id="download-lesson-pdf" type="button">Shkarko PDF</button><button class="secondary-btn" id="download-lesson-docx" type="button">Shkarko Word</button></div><p class="lesson-download-status" role="status" aria-live="polite">Dokumenti përfshin ${workbookPages.length} faqe me ligjëratën dhe ushtrimet.</p></div>
     <div class="lesson-detail-actions"><button class="secondary-btn" id="toggle-favorite" type="button">${favorites.includes(id)?"★ Ruajtur te të preferuarat":"☆ Ruaje te të preferuarat"}</button><button class="primary-btn" id="mark-complete">${completed.includes(id)?"Mësimi u përfundua ✓":"E lexova, shënoje si të përfunduar"}</button></div></div></div>`;
   const downloadStatus=detail.querySelector(".lesson-download-status");
@@ -891,13 +890,53 @@ function openLesson(id){
   detail.querySelector("#presentation-prev").addEventListener("click",()=>movePresentation(-1));
   detail.querySelector("#presentation-next").addEventListener("click",()=>movePresentation(1));
   dots.querySelectorAll("[data-slide]").forEach(dot=>dot.addEventListener("click",()=>{presentationIndex=Number(dot.dataset.slide);renderPresentation()}));
-  detail.querySelector("#presentation-fullscreen").addEventListener("click",async()=>{
-    const presentation=detail.querySelector("#lesson-presentation");
+  const fullscreenButton=detail.querySelector("#presentation-fullscreen");
+  const presentation=detail.querySelector("#lesson-presentation");
+  const setFullscreenButton=()=>{
+    const active=document.fullscreenElement===presentation||presentation.classList.contains("mobile-fullscreen");
+    fullscreenButton.textContent=active?"× Dil nga ekrani i plotë":"⛶ Ekran i plotë";
+    fullscreenButton.setAttribute("aria-pressed",String(active));
+  };
+  const exitMobileFullscreen=()=>{
+    presentation.classList.remove("mobile-fullscreen");
+    document.body.classList.remove("presentation-open");
+    setFullscreenButton();
+  };
+  fullscreenButton.addEventListener("click",async()=>{
+    if(presentation.classList.contains("mobile-fullscreen")){
+      exitMobileFullscreen();
+      return;
+    }
     try{
-      if(document.fullscreenElement)await document.exitFullscreen();
-      else if(presentation.requestFullscreen)await presentation.requestFullscreen();
-    }catch{}
+      if(document.fullscreenElement){
+        await document.exitFullscreen();
+      }else if(presentation.requestFullscreen){
+        await presentation.requestFullscreen();
+      }else{
+        presentation.classList.add("mobile-fullscreen");
+        document.body.classList.add("presentation-open");
+      }
+    }catch{
+      presentation.classList.add("mobile-fullscreen");
+      document.body.classList.add("presentation-open");
+    }
+    setFullscreenButton();
   });
+  document.addEventListener("fullscreenchange",setFullscreenButton);
+  document.addEventListener("keydown",event=>{
+    if(event.key==="Escape"&&presentation.classList.contains("mobile-fullscreen"))exitMobileFullscreen();
+  });
+  let touchStartX=null;
+  presentation.addEventListener("touchstart",event=>{
+    if(event.touches.length===1)touchStartX=event.touches[0].clientX;
+  },{passive:true});
+  presentation.addEventListener("touchend",event=>{
+    if(touchStartX===null||event.changedTouches.length!==1)return;
+    const distance=event.changedTouches[0].clientX-touchStartX;
+    touchStartX=null;
+    if(Math.abs(distance)<55)return;
+    movePresentation(distance<0?1:-1);
+  },{passive:true});
   detail.addEventListener("keydown",event=>{
     if(event.target.closest("button,a,input,textarea,select"))return;
     if(event.key==="ArrowLeft")movePresentation(-1);

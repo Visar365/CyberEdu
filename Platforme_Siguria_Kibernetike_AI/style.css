@@ -1018,6 +1018,91 @@ body.dark-mode .lab-score-ring{border-color:#405347;background:conic-gradient(#7
 /* Slightly enlarge muted descriptions and supporting labels. */
 .self-check-panel .section-kicker,.report-panel .section-kicker{font-size:13px}
 .self-check-copy p,.report-head p,.incident-panel>div:first-child p{font-size:14px;line-height:1.75}
+
+body.presentation-open{overflow:hidden}
+.lesson-presentation.mobile-fullscreen{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  width:100%;
+  height:100dvh;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  margin:0;
+  border:0;
+  border-radius:0;
+  background:#eef4e9;
+}
+.lesson-presentation.mobile-fullscreen .presentation-head{
+  min-height:58px;
+  padding:10px 12px;
+}
+.lesson-presentation.mobile-fullscreen .presentation-fullscreen{
+  min-height:40px;
+  font-size:12px;
+}
+.lesson-presentation.mobile-fullscreen .presentation-stage{
+  flex:1;
+  min-height:0;
+  display:grid;
+  overflow:hidden;
+}
+.lesson-presentation.mobile-fullscreen .presentation-stage>div{
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+.lesson-presentation.mobile-fullscreen .presentation-controls{
+  min-height:64px;
+  padding-bottom:calc(8px + env(safe-area-inset-bottom));
+}
+
+@media(max-width:780px){
+  .lesson-presentation{
+    border-radius:12px;
+  }
+  .presentation-head{
+    min-height:58px;
+  }
+  .presentation-fullscreen{
+    min-height:44px;
+  }
+  .presentation-stage,
+  .presentation-stage>div{
+    min-height:390px;
+  }
+  .presentation-title-slide,
+  .presentation-lecture-slide,
+  .presentation-action-slide,
+  .presentation-summary-slide{
+    min-height:390px;
+  }
+  .presentation-controls>button{
+    width:44px;
+    height:44px;
+  }
+  .presentation-dots button{
+    width:9px;
+    height:9px;
+  }
+  .presentation-dots button.active{
+    width:22px;
+  }
+  .presentation-controls{
+    min-height:64px;
+  }
+  .lesson-presentation.mobile-fullscreen .presentation-stage,
+  .lesson-presentation.mobile-fullscreen .presentation-stage>div{
+    min-height:0;
+  }
+  .lesson-presentation.mobile-fullscreen .presentation-title-slide,
+  .lesson-presentation.mobile-fullscreen .presentation-lecture-slide,
+  .lesson-presentation.mobile-fullscreen .presentation-action-slide,
+  .lesson-presentation.mobile-fullscreen .presentation-summary-slide{
+    min-height:100%;
+  }
+}
 .security-score>small{font-size:12px;line-height:1.55}
 .check-questions p{font-size:13px}
 .check-options button,.incident-actions button{font-size:13px;line-height:1.5}
