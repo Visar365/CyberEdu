@@ -1196,7 +1196,38 @@ document.getElementById("lesson-agent-auto").onclick=async()=>{
 };
 
 // Local, self-reported security check; no device or account scanning.
-const checkItems=[{q:"A përdor fjalëkalime unike për llogaritë e rëndësishme?",yes:"Po, përdor fjalëkalime unike",no:"Jo ose nuk jam i sigurt"},{q:"A e ke aktivizuar verifikimin me dy hapa (MFA) kur ofrohet?",yes:"Po, e kam aktivizuar",no:"Jo ose nuk jam i sigurt"},{q:"A i instalon përditësimet e sistemit dhe aplikacioneve?",yes:"Po, rregullisht/automatikisht",no:"Jo ose i shtyj shpesh"},{q:"Kur merr mesazh urgjent me lidhje, a verifikon përmes kanalit zyrtar?",yes:"Po, kontrolloj veçmas",no:"Jo, mund të klikoj nga mesazhi"},{q:"A ruan kopje rezervë të skedarëve të rëndësishëm?",yes:"Po, kam kopje rezervë",no:"Jo ose nuk e di"}];let checkAnswers=[],checkIndex=0;
+const checkItems=[
+  {q:"A përdor një fjalëkalim unik dhe të gjatë për email-in tënd kryesor?",yes:"Po, është unik dhe i gjatë",no:"Jo, përdor të njëjtin ose nuk jam i sigurt"},
+  {q:"A përdor një fjalëkalim unik për bankën, shkollën dhe llogaritë e tjera?",yes:"Po, çdo llogari ka fjalëkalimin e vet",no:"Jo ose disa llogari kanë fjalëkalimin e njëjtë"},
+  {q:"A përdor menaxher fjalëkalimesh për të ruajtur kredencialet?",yes:"Po, përdor menaxher të besuar",no:"Jo, i ruaj në mënyra të pasigurta"},
+  {q:"A ke aktivizuar MFA ose verifikimin me dy hapa te email-i?",yes:"Po, është aktiv",no:"Jo ose nuk e kam kontrolluar"},
+  {q:"A ke aktivizuar MFA te llogaritë financiare dhe të punës?",yes:"Po, është aktiv nëse ofrohet",no:"Jo ose nuk u kam aktivizuar të gjitha"},
+  {q:"A përdor një kod rezervë ose metodë të dytë rikuperimi?",yes:"Po, i kam ruajtur kodet në vend të sigurt",no:"Jo ose nuk di ku janë"},
+  {q:"A i përditëson rregullisht sistemin operativ dhe aplikacionet?",yes:"Po, automatike ose rregullisht",no:"Jo, i shtyj shpesh"},
+  {q:"A i rishikon pajisjet për lidhje, antivirus dhe mbrojtje spyware-je?",yes:"Po, mbrojtja është aktive dhe e përditësuar",no:"Jo, nuk i kontrolloj rregullisht"},
+  {q:"A kontrollon dërguesin dhe adresën para se të klikosh një lidhje?",yes:"Po, e verifikoj gjithmonë",no:"Jo, klikoj sipas përmbajtjes"},
+  {q:"A shikon shkurtoren e një lidhjeje para se ta hapësh?",yes:"Po, kontrolloj adresën reale",no:"Jo, nuk kontrolloj adresën"},
+  {q:"Kur merr SMS ose email urgjent, a e verifikon përmes aplikacionit zyrtar?",yes:"Po, e verifikoj në mënyrë të pavarur",no:"Jo, veproj direkt nga mesazhi"},
+  {q:"A njofton dërguesin përmes kanali zyrtar kur dyshon për mashtrim?",yes:"Po, përdor kontaktin zyrtar",no:"Jo, nuk e raportoj"},
+  {q:"A e pastron vetë lejen e aplikacioneve që nuk i nevojiten?",yes:"Po, rishikoj lejet",no:"Jo, lejoj më shumë të dhëna se sa duhen"},
+  {q:"A ke kontrolluar cilësimet e privatësisë në rrjetet sociale?",yes:"Po, kufizoj audiencën",no:"Jo ose nuk i kam kontrolluar"},
+  {q:"A i kufizon njoftimet që shfaqin mesazhe private në ekranin e kyçur?",yes:"Po, ekrani është i kufizuar",no:"Jo, shfaqen hollësi në ekran"},
+  {q:"A përdor bllokimin e automatik të ekranit dhe PIN/biometri?",yes:"Po, pajisja kyçet shpejt",no:"Jo ose është e lehtë për t’u hapur"},
+  {q:"A e përdor Wi-Fi publik pa transferuar të dhëna të ndjeshme?",yes:"Po, shmang pagesat dhe llogaritë e rëndësishme",no:"Jo, mund të përdor Wi-Fi për çdo gjë"},
+  {q:"A kontrollon emrin e rrjetit Wi-Fi me stafin para se t’i lidhesh?",yes:"Po, përdor rrjetin zyrtar",no:"Jo, zgjedh emrin që duket i zakonshëm"},
+  {q:"A përdor VPN të besuar kur duhet të lidhesh larg shtëpisë?",yes:"Po, kur është e nevojshme",no:"Jo ose nuk e di kur duhet"},
+  {q:"A ndryshon kredencialet e parazgjedhura të router-it dhe pajisjeve shtëpiake?",yes:"Po, u kam ndryshuar",no:"Jo, janë ende të parazgjedhurat"},
+  {q:"A ruan kopje rezervë për fotografi, dokumente dhe skedarë të rëndësishëm?",yes:"Po, kam kopje lokale dhe jashtë pajisjes",no:"Jo, i kam vetëm në një vend"},
+  {q:"A teston kopjen rezervë duke rikthyer një skedar?",yes:"Po, e kam provuar",no:"Jo, nuk e di nëse kopja funksionon"},
+  {q:"A shqyrton dy herë vendndodhjen dhe të dhënat para se të postosh?",yes:"Po, heq vendndodhjen dhe hollësitë",no:"Jo, publikoj informacion pa rishikuar"},
+  {q:"A jep pagesa vetëm përmes faqes zyrtare dhe pagesës së sigurt?",yes:"Po, kontrolloj adresën dhe metodën",no:"Jo, mund të paguaj me transfertë të pakthyeshme"},
+  {q:"A shmang futjen e fjalëkalimeve në lidhje ose formularë të papritur?",yes:"Po, përdor vetëm kanal apo faqe të verifikuar",no:"Jo, mund të fus të dhëna nga mesazhe"},
+  {q:"A shikon lejet e kamerës, mikrofonit dhe vendndodhjes për aplikacionet?",yes:"Po, lejo vetëm sa duhet",no:"Jo, lejet janë të hapura"},
+  {q:"A shkarkon aplikacione dhe programe nga burime zyrtare?",yes:"Po, përdor vetëm dyqane dhe faqe të prodhuesit",no:"Jo, mund të shkarkoj nga çdo burim"},
+  {q:"A njeh hapat që duhet të bësh nëse një llogari është komprometuar?",yes:"Po, di si ta mbyll qasjen dhe raportoj",no:"Jo, nuk kam plan reagimi"},
+  {q:"A e rishikon rregullisht listën e pajisjeve dhe sesioneve aktive?",yes:"Po, heq sesionet e panjohura",no:"Jo, nuk e kam kontrolluar kurrë"},
+  {q:"A i mbyll dhe i ç’kyçon llogaritë në pajisje të përbashkëta?",yes:"Po, gjithmonë largohesh dhe kontrolloj sesionet",no:"Jo, ndonjëherë mbeten të hapura"}
+];let checkAnswers=[],checkIndex=0;
 function renderCheck(){const box=document.getElementById("check-questions");box.classList.remove("hidden");if(checkIndex>=checkItems.length){const score=Math.round(checkAnswers.filter(Boolean).length/checkItems.length*100);document.getElementById("security-score").textContent=score;document.getElementById("security-score-label").textContent="PIKË";document.getElementById("score-ring").style.setProperty("--score",`${score}%`);recordActivity(`Përfundove vetëvlerësimin e sigurisë: ${score}%`);document.getElementById("security-score-note").textContent=score>=80?"Zakone të mira. Vazhdo t’i mbash.":score>=60?"Mirë, ka disa hapa të dobishëm për t’u përmirësuar.":"Fillo me MFA, përditësime dhe fjalëkalime unike.";box.innerHTML=`<b>Vetëvlerësimi përfundoi</b><p>${checkAnswers.filter(Boolean).length} nga ${checkItems.length} zakone të mira të shënuara.</p><button type="button" id="redo-check" class="secondary-btn">Plotëso sërish</button>`;document.getElementById("redo-check").onclick=()=>{checkAnswers=[];checkIndex=0;renderCheck()};return}const item=checkItems[checkIndex];box.innerHTML=`<span class="section-kicker">PYETJA ${checkIndex+1} NGA ${checkItems.length}</span><h3>${item.q}</h3><div class="check-options"><button type="button" data-check="yes">${item.yes}</button><button type="button" data-check="no">${item.no}</button></div>`;box.querySelectorAll("[data-check]").forEach(btn=>btn.onclick=()=>{checkAnswers.push(btn.dataset.check==="yes");checkIndex++;renderCheck()})}
 document.getElementById("start-check").onclick=()=>{checkAnswers=[];checkIndex=0;renderCheck()};
 const incidentText={link:"Mbylle faqen dhe mos shkarko apo plotëso asgjë tjetër. Nëse ke futur të dhëna, ndrysho fjalëkalimin nga faqja zyrtare dhe kontrollo sesionet e llogarisë.",password:"Hape shërbimin duke shkruar vetë adresën zyrtare, ndrysho fjalëkalimin menjëherë dhe dil nga sesionet e panjohura. Ndryshoje edhe kudo ku e ke ripërdorur; aktivizo MFA.",payment:"Kontakto bankën menjëherë përmes numrit në kartë ose aplikacionit zyrtar. Kërko bllokimin/monitorimin e pagesës dhe ruaj mesazhet si provë."};document.querySelectorAll("[data-incident]").forEach(btn=>btn.onclick=()=>{document.getElementById("incident-guidance").textContent=incidentText[btn.dataset.incident];document.querySelectorAll("[data-incident]").forEach(b=>b.classList.toggle("active",b===btn))});
