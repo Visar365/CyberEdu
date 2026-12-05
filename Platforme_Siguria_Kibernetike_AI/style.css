@@ -1168,3 +1168,233 @@ body.presentation-open{overflow:hidden}
 .check-options button,.incident-actions button{font-size:13px;line-height:1.5}
 .report-metrics span{font-size:13px}
 .incident-guidance{font-size:14px}
+
+/* Final mobile comfort pass */
+@media(max-width:780px){
+  :root{
+    --tap-height:52px;
+  }
+  body.authenticated{
+    min-height:100dvh;
+    padding-bottom:calc(88px + env(safe-area-inset-bottom));
+  }
+  .authenticated .topbar{
+    min-height:60px;
+    padding-top:calc(8px + env(safe-area-inset-top));
+  }
+  .authenticated .sidebar{
+    min-height:72px;
+    padding-top:6px;
+    padding-bottom:calc(6px + env(safe-area-inset-bottom));
+  }
+  .authenticated .nav-link{
+    min-height:66px;
+    border-radius:13px;
+  }
+  .authenticated .nav-link.active{
+    background:linear-gradient(145deg,rgba(52,125,112,.16),rgba(52,125,112,.08));
+  }
+  .authenticated .nav-link.active:before{
+    inset:3px 22% auto;
+    width:auto;
+    height:3px;
+    border-radius:0 0 4px 4px;
+  }
+  .authenticated .nav-link .nav-icon{
+    width:36px;
+    height:36px;
+  }
+
+  .topbar #activity-button,
+  .topbar #theme-toggle,
+  .topbar #chatbot-shortcut,
+  .topbar #logout-button{
+    width:38px;
+    height:38px;
+    border-radius:12px;
+  }
+
+  .main{
+    padding-bottom:28px;
+  }
+  .welcome{
+    min-height:300px;
+  }
+  .welcome h2{
+    text-wrap:balance;
+  }
+  .welcome-copy>p{
+    max-width:100%;
+  }
+  .hero-visual{
+    opacity:.12;
+  }
+
+  .stat-card,
+  .lesson-card,
+  .safety-card,
+  .panel,
+  .achievement-item,
+  .check-options button,
+  .incident-actions button,
+  .answer-btn,
+  .lab-choice,
+  .suggestions button,
+  .secondary-btn,
+  .primary-btn,
+  .auth-submit{
+    min-height:var(--tap-height);
+  }
+
+  .lesson-card{
+    border-radius:16px;
+  }
+  .lesson-card:active,
+  .safety-card:active,
+  .stat-card:active,
+  .panel:active{
+    transform:scale(.995);
+  }
+
+  .lesson-detail-actions{
+    position:sticky;
+    z-index:5;
+    bottom:calc(78px + env(safe-area-inset-bottom));
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    margin:16px -14px -14px;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    border-top:1px solid #dfe8df;
+    background:rgba(255,255,251,.96);
+    backdrop-filter:blur(14px);
+  }
+  body.dark-mode .lesson-detail-actions{
+    border-color:#405347;
+    background:rgba(32,43,37,.96);
+  }
+  .lesson-detail-actions>*{
+    width:100%;
+  }
+
+  .lesson-tools{
+    top:68px;
+  }
+  .lesson-filter,
+  .saved-lessons-toggle,
+  .lesson-search input{
+    min-height:52px;
+  }
+
+  .chat-messages{
+    height:calc(100dvh - 330px);
+    min-height:280px;
+  }
+  .chat-input{
+    bottom:calc(78px + env(safe-area-inset-bottom));
+  }
+  .suggestions{
+    padding-bottom:10px;
+  }
+  .suggestions button{
+    min-height:44px;
+  }
+
+  .auth-screen,
+  .auth-panel-wrap{
+    min-height:100dvh;
+  }
+  .auth-panel-wrap{
+    align-items:start;
+    padding-top:calc(24px + env(safe-area-inset-top));
+  }
+  .auth-mobile-brand{
+    justify-content:center;
+  }
+  .auth-heading{
+    text-align:center;
+  }
+  .auth-form input{
+    min-height:52px;
+  }
+  .password-toggle{
+    min-width:64px;
+  }
+  .auth-tabs,
+  .auth-submit{
+    min-height:52px;
+  }
+
+  .activity-modal{
+    align-items:end;
+    padding:10px;
+  }
+  .activity-dialog{
+    max-height:min(88dvh,760px);
+    margin:0 0 calc(78px + env(safe-area-inset-bottom));
+    border-radius:22px;
+  }
+  .activity-close{
+    width:44px;
+    height:44px;
+  }
+
+  .mobile-scroll-top{
+    position:fixed;
+    z-index:12;
+    right:14px;
+    bottom:calc(88px + env(safe-area-inset-bottom));
+    width:46px;
+    height:46px;
+    display:grid;
+    place-items:center;
+    border:1px solid rgba(52,125,112,.18);
+    border-radius:50%;
+    background:rgba(255,255,251,.96);
+    color:#347d70;
+    box-shadow:0 10px 28px rgba(35,82,68,.18);
+    font-size:20px;
+    opacity:0;
+    pointer-events:none;
+    transform:translateY(10px);
+    transition:.2s;
+  }
+  .mobile-scroll-top.visible{
+    opacity:1;
+    pointer-events:auto;
+    transform:translateY(0);
+  }
+  body.dark-mode .mobile-scroll-top{
+    border-color:#405347;
+    background:rgba(32,43,37,.96);
+    color:#dce8dc;
+  }
+}
+
+@media(max-width:420px){
+  .authenticated .sidebar nav{
+    grid-template-columns:repeat(6,minmax(0,1fr));
+  }
+  .authenticated .nav-link{
+    min-height:64px;
+  }
+  .authenticated .nav-link .nav-icon{
+    width:32px;
+    height:32px;
+  }
+  .authenticated .nav-link span:nth-child(2){
+    max-width:54px;
+  }
+  .lesson-detail-actions{
+    grid-template-columns:1fr;
+  }
+  .lesson-detail-actions>*{
+    min-height:50px;
+  }
+  .stats-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  .stat-card{
+    min-height:104px;
+  }
+}

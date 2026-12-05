@@ -1368,3 +1368,19 @@ function renderLabCase(){
 document.getElementById("lab-next").addEventListener("click",()=>{if(labIndex<labCases.length-1){labIndex++;renderLabCase()}else{recordActivity(`Përfundove laboratorin: ${labScore} nga ${labCases.length*10} pikë`);document.getElementById("lab-case-title").textContent="Laboratori përfundoi!";document.getElementById("lab-choices").innerHTML="";document.getElementById("lab-message").textContent=`Rezultati yt është ${labScore} nga ${labCases.length*10} pikë. Rifillo për të praktikuar përsëri.`;document.querySelector(".lab-question").textContent="Urime për përfundimin e simulimeve.";document.getElementById("lab-feedback").textContent="Mbaj mend: ndalo, verifiko dërguesin dhe përdor kanalet zyrtare.";document.getElementById("lab-next").classList.add("hidden")}});
 document.getElementById("lab-restart").addEventListener("click",()=>{labIndex=0;labScore=0;document.getElementById("lab-score").textContent="0";document.querySelector(".lab-question").textContent="Çfarë do të bëje në këtë situatë?";renderLabCase()});
 renderLabCase();
+
+// Mobile-only quick navigation actions.
+const mobileScrollTop=document.createElement("button");
+mobileScrollTop.type="button";
+mobileScrollTop.className="mobile-scroll-top";
+mobileScrollTop.setAttribute("aria-label","Kthehu lart");
+mobileScrollTop.textContent="↑";
+mobileScrollTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
+document.body.appendChild(mobileScrollTop);
+const updateMobileScrollTop=()=>{
+  const visible=window.matchMedia("(max-width:780px)").matches&&window.scrollY>500&&!document.body.classList.contains("presentation-open");
+  mobileScrollTop.classList.toggle("visible",visible);
+};
+window.addEventListener("scroll",updateMobileScrollTop,{passive:true});
+window.addEventListener("resize",updateMobileScrollTop);
+updateMobileScrollTop();
