@@ -1168,6 +1168,190 @@ body.presentation-open{overflow:hidden}
 .report-metrics span{font-size:13px}
 .incident-guidance{font-size:14px}
 
+@media(max-width:780px){
+  .authenticated .sidebar{
+    min-height:76px;
+    border-radius:20px 20px 0 0;
+  }
+  .authenticated .sidebar nav{
+    gap:3px;
+  }
+  .authenticated .nav-link{
+    min-height:68px;
+  }
+  .authenticated .nav-link span:nth-child(2){
+    max-width:none;
+    font-size:9px;
+  }
+  .authenticated .nav-link .nav-icon{
+    margin-bottom:1px;
+  }
+  .topbar #activity-button,
+  .topbar #theme-toggle,
+  .topbar #chatbot-shortcut,
+  .topbar #logout-button{
+    min-width:40px;
+    min-height:40px;
+  }
+  .mobile-brand b{
+    font-size:16px;
+  }
+  .main{
+    padding-left:14px;
+    padding-right:14px;
+  }
+  .welcome{
+    min-height:270px;
+  }
+  .welcome h2{
+    font-size:29px;
+  }
+  .welcome-copy>p{
+    font-size:14px;
+  }
+  .welcome .primary-btn{
+    min-height:52px;
+  }
+  .stats-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  .stat-card{
+    min-height:108px;
+  }
+  .lesson-tools{
+    gap:8px;
+  }
+  .lesson-card,
+  .safety-card{
+    border-radius:16px;
+  }
+  .lesson-card p,
+  .safety-card p,
+  .section-heading p,
+  .intro p{
+    font-size:14px;
+  }
+  .lesson-card h3,
+  .safety-card h3{
+    font-size:15px;
+  }
+  .lesson-meta,
+  .tag{
+    font-size:12px;
+  }
+  .reader-layout{
+    padding:12px;
+  }
+  .reader-hero{
+    align-items:center;
+  }
+  .reader-hero p,
+  .reader-chapter>p,
+  .reader-introduction p,
+  .reader-action>p,
+  .reader-summary li,
+  .reader-example p,
+  .reader-sources>p{
+    font-size:14px;
+  }
+  .reader-toc{
+    position:sticky;
+    z-index:4;
+    top:64px;
+  }
+  .lab-case-head,
+  .lab-choice,
+  .lab-feedback,
+  .lab-objective,
+  .lab-checklist{
+    font-size:14px;
+  }
+  .lab-choice,
+  .answer-btn,
+  .check-options button,
+  .incident-actions button{
+    min-height:52px;
+  }
+  .chat-header{
+    padding:12px;
+  }
+  .chat-messages{
+    height:calc(100dvh - 350px);
+  }
+  .chat-input{
+    min-height:68px;
+  }
+  .chat-input input{
+    min-height:52px;
+  }
+  .chat-input .primary-btn{
+    min-width:82px;
+  }
+  .self-check-panel,
+  .report-panel,
+  .incident-panel{
+    border-radius:16px;
+  }
+  .check-options,
+  .incident-actions,
+  .answers,
+  .lab-choices{
+    gap:9px;
+  }
+  .safety-card>a{
+    min-height:44px;
+    display:inline-flex;
+    align-items:center;
+  }
+  .activity-modal{
+    padding:8px;
+  }
+  .activity-dialog{
+    border-radius:20px 20px 16px 16px;
+  }
+  .auth-panel-wrap{
+    padding-left:20px;
+    padding-right:20px;
+  }
+  .auth-tabs button,
+  .auth-submit,
+  .password-toggle{
+    min-height:52px;
+  }
+}
+
+@media(max-width:360px){
+  .topbar #activity-button,
+  .topbar #theme-toggle,
+  .topbar #chatbot-shortcut,
+  .topbar #logout-button{
+    min-width:36px;
+    width:36px;
+  }
+  .mobile-brand b{
+    display:none;
+  }
+  .mobile-brand .brand-mark{
+    width:38px;
+    height:38px;
+  }
+  .authenticated .sidebar nav{
+    gap:1px;
+  }
+  .authenticated .nav-link span:nth-child(2){
+    font-size:8.5px;
+  }
+  .stats-grid{
+    gap:5px;
+  }
+  .stat-card{
+    padding:8px 6px;
+  }
+  .welcome h2{
+    font-size:27px;
+  }
+}
+
 /* Final mobile comfort pass */
 @media(max-width:780px){
   :root{
