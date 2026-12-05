@@ -962,7 +962,11 @@ function showView(name){
   document.querySelectorAll(".nav-link").forEach(button=>{const active=button.dataset.view===name;button.classList.toggle("active",active);if(active)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current")});
   document.getElementById("page-title").textContent=titles[name];
   if(name!=="lessons")document.getElementById("lesson-detail").classList.add("hidden");
-  window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  if(window.matchMedia("(max-width:780px)").matches){
+    const activeButton=document.querySelector(`.nav-link[data-view="${name}"]`);
+    activeButton?.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});
+  }
 }
 document.querySelectorAll("[data-view]").forEach(button=>button.addEventListener("click",()=>showView(button.dataset.view)));
 document.querySelectorAll("[data-go]").forEach(button=>button.addEventListener("click",()=>showView(button.dataset.go)));
